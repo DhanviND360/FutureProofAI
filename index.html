@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutureProofAI — CS Fresher Developer OS (2027/2028)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="standalone-theme">
+    :root {
+      color-scheme: dark;
+      --background: #0d1117;
+      --sidebar: #11161d;
+      --content: #0d1117;
+      --card: #161b22;
+      --card-border: #262d36;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --code-foreground: #d2e0ef;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #21262d;
+      --secondary-foreground: #e6edf3;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #ef4444;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f6f8fa;
+      --sidebar: #ffffff;
+      --content: #f6f8fa;
+      --card: #ffffff;
+      --card-border: #e1e6ec;
+      --border: #d0d7de;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --code-foreground: #24292f;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2f6;
+      --secondary-foreground: #1f2328;
+      --link: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #dc2626;
+    }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('cs_forge_theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+    .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+    .fade-in {
+      animation: fadeIn 180ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 200ms ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chip-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .nav-active {
+      background-color: var(--secondary);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="flex flex-col lg:flex-row min-h-screen w-full">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[var(--border)] bg-[var(--sidebar)] sticky top-0 h-screen">
+      <div class="p-5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">CF</div>
+          <div class="min-w-0">
+            <div class="font-semibold text-sm tracking-tight truncate">CS Fresher Forge</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">2027 / 2028 Dev OS</div>
+          </div>
+        </div>
+        <div class="mt-4 p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Readiness Score</span>
+            <span id="sidebar-readiness-val" class="font-semibold tabular-nums text-[var(--foreground)]">0%</span>
+          </div>
+          <div class="mt-1.5 h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div id="sidebar-readiness-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="sidebar-mode-badge" class="text-[var(--muted-foreground)]">18-mo Track</span>
+            <span id="sidebar-streak" class="font-medium tabular-nums">0d streak</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto scroll-thin" id="desktop-nav"></nav>
+
+      <div class="p-4 border-t border-[var(--border)] space-y-2">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Today's Budget</span>
+          <span id="sidebar-hours-label" class="font-semibold tabular-nums text-[var(--foreground)]">3.0h</span>
+        </div>
+        <input id="sidebar-hours-slider" type="range" min="0.5" max="8" step="0.5" value="3" class="w-full" />
+        <div class="text-xs text-[var(--muted-foreground)] flex justify-between">
+          <span>0.5h micro</span>
+          <span>8h sprint</span>
+        </div>
+        <button id="theme-toggle-btn" type="button" class="w-full mt-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium transition-colors">
+          Switch Theme
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile / Tablet Header + Scrollable Tabs -->
+    <header class="lg:hidden sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)]">
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-xs shrink-0">CF</div>
+          <div class="min-w-0">
+            <div class="font-semibold text-sm truncate">CS Fresher Forge</div>
+            <div id="mobile-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">2028 Track · 3.0h/day</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="mobile-streak" class="text-xs font-medium tabular-nums px-2 py-1 rounded-md bg-[var(--secondary)] text-[var(--foreground)]">0d</span>
+          <button id="mobile-hours-btn" class="text-xs font-semibold tabular-nums px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)]">3.0h</button>
+          <button id="mobile-theme-btn" type="button" title="Toggle light/dark theme" class="text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)]">◐</button>
+        </div>
+      </div>
+      <div id="mobile-hours-drawer" class="hidden px-4 pb-3 border-t border-[var(--border)] pt-2.5 bg-[var(--card)]">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="text-[var(--muted-foreground)]">Adjust today's available study hours</span>
+          <span id="mobile-hours-val" class="font-semibold tabular-nums">3.0 hrs</span>
+        </div>
+        <input id="mobile-hours-slider" type="range" min="0.5" max="8" step="0.5" value="3" class="w-full" />
+      </div>
+      <nav id="mobile-nav" class="flex gap-1.5 overflow-x-auto whitespace-nowrap px-3 pb-2.5 scroll-thin"></nav>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="flex-1 min-w-0 w-full">
+      <div id="view-container" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6"></div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[1px]">
+    <div id="modal-panel" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 shadow-xl"></div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'cs_fresher_forge_v1';
+
+  // ==================== CURRICULUM & DATA ====================
+
+  const NAV_ITEMS = [
+    { id: 'today', label: 'Today & Auto-Plan', short: 'Today', icon: '⚡' },
+    { id: 'roadmap', label: 'Roadmap & Stack', short: 'Roadmap', icon: '🧭' },
+    { id: 'practice', label: 'DSA & Spaced Review', short: 'Practice', icon: '🔁' },
+    { id: 'tests', label: 'Smart Test Scorer', short: 'Tests', icon: '🎯' },
+    { id: 'knowledge', label: 'Knowledge Bank', short: 'Sources', icon: '📚' },
+    { id: 'mentor', label: 'Mentor Sync & Log', short: 'Sync', icon: '📝' }
+  ];
+
+  const ROADMAP_PHASES = [
+    {
+      id: 'phase-0',
+      num: 0,
+      title: 'Foundations & Logic',
+      timeline18: 'Months 1–2',
+      timeline6: 'Weeks 1–2 (Fast)',
+      exitTest: 'Build a command-line app without copying, and explain every single line.',
+      topics: [
+        { id: 'p0-py-vars', title: 'Python: variables, conditions, loops & functions', essential2027: true, tag: 'Python' },
+        { id: 'p0-py-col', title: 'Python: lists, dicts, sets, tuples & string slicing', essential2027: true, tag: 'Python' },
+        { id: 'p0-py-io', title: 'Python: files, exceptions, modules & basic classes', essential2027: false, tag: 'Python' },
+        { id: 'p0-logic', title: 'Logic: dry runs, pattern problems, step decomposition, basic maths', essential2027: true, tag: 'Logic' },
+        { id: 'p0-git', title: 'Git & GitHub basics: init, add, commit, branch, push, PR', essential2027: true, tag: 'Tooling' },
+        { id: 'p0-linux', title: 'Linux CLI basics: navigation, pipes, grep, permissions, ssh', essential2027: true, tag: 'Tooling' }
+      ]
+    },
+    {
+      id: 'phase-1',
+      num: 1,
+      title: 'Java, Core DSA & SQL',
+      timeline18: 'Months 3–5',
+      timeline6: 'Weeks 3–8',
+      exitTest: 'Solve an unseen Easy DSA problem in 20 minutes with complexity stated.',
+      topics: [
+        { id: 'p1-java-syn', title: 'Java (21/25 LTS): syntax, OOP, pillars & memory model', essential2027: true, tag: 'Java' },
+        { id: 'p1-java-col', title: 'Java: Collections Framework, generics, exceptions & streams', essential2027: true, tag: 'Java' },
+        { id: 'p1-dsa-comp', title: 'DSA: Big-O complexity, arrays, strings & hashing', essential2027: true, tag: 'DSA' },
+        { id: 'p1-dsa-tp', title: 'DSA: two pointers, sliding window & prefix sums', essential2027: true, tag: 'DSA' },
+        { id: 'p1-dsa-rec', title: 'DSA: recursion, sorting & binary search (on answer too)', essential2027: true, tag: 'DSA' },
+        { id: 'p1-dsa-lin', title: 'DSA: linked lists, stacks, queues & monotonic stack', essential2027: true, tag: 'DSA' },
+        { id: 'p1-sql', title: 'SQL: joins, GROUP BY, subqueries, CTEs & window functions', essential2027: true, tag: 'SQL' }
+      ]
+    },
+    {
+      id: 'phase-2',
+      num: 2,
+      title: 'Advanced DSA, DBMS & Backend',
+      timeline18: 'Months 6–8',
+      timeline6: 'Weeks 9–15',
+      exitTest: 'Ship Project 1 (Spring Boot + DB + tests + deployed) & start internship apps.',
+      topics: [
+        { id: 'p2-dsa-tree', title: 'DSA: binary trees, BST & tree traversals (DFS/BFS)', essential2027: true, tag: 'DSA' },
+        { id: 'p2-dsa-heap', title: 'DSA: heaps / priority queues & backtracking', essential2027: true, tag: 'DSA' },
+        { id: 'p2-dsa-graph', title: 'DSA: graphs (BFS, DFS, topo sort, Dijkstra shortest path)', essential2027: true, tag: 'DSA' },
+        { id: 'p2-dbms', title: 'DBMS: ER modelling, keys, normalisation, indexes & ACID isolation', essential2027: true, tag: 'DBMS' },
+        { id: 'p2-spring', title: 'Spring Boot REST API: controllers, JPA, validation, auth & JUnit tests', essential2027: true, tag: 'Backend' },
+        { id: 'p2-deploy', title: 'Deploy Project 1 with README, ER diagram & test coverage', essential2027: true, tag: 'Project' }
+      ]
+    },
+    {
+      id: 'phase-3',
+      num: 3,
+      title: 'Core CS & Standout AI Project',
+      timeline18: 'Months 9–12',
+      timeline6: 'Weeks 16–19 (Core only)',
+      exitTest: 'Explain OS/Network internals clearly; ship containerised AI app with eval metrics.',
+      topics: [
+        { id: 'p3-dsa-dp', title: 'DSA: greedy & 1D/2D dynamic programming patterns', essential2027: true, tag: 'DSA' },
+        { id: 'p3-dsa-adv', title: 'DSA: tries & union-find (DSU)', essential2027: false, tag: 'DSA' },
+        { id: 'p3-os', title: 'OS: processes, threads, scheduling, locks, deadlock & virtual memory', essential2027: true, tag: 'Core CS' },
+        { id: 'p3-net', title: 'Networks: TCP/IP, HTTP/HTTPS, DNS, sockets & URL lifecycle', essential2027: true, tag: 'Core CS' },
+        { id: 'p3-docker', title: 'Docker, basic CI/CD & one cloud (AWS or Azure) basics', essential2027: false, tag: 'DevOps' },
+        { id: 'p3-ai-proj', title: 'Project 2: app with useful LLM/RAG feature + answer quality evals', essential2027: false, tag: 'AI Project' }
+      ]
+    },
+    {
+      id: 'phase-4',
+      num: 4,
+      title: 'System Design & Placement Readiness',
+      timeline18: 'Months 13–18',
+      timeline6: 'Weeks 20–24',
+      exitTest: 'Run weekly mocks cleanly with STAR behavioural stories and a crisp 1-page resume.',
+      topics: [
+        { id: 'p4-lld', title: 'LLD: SOLID, core design patterns, parking lot, rate limiter, library', essential2027: false, tag: 'Design' },
+        { id: 'p4-hld', title: 'HLD basics: load balancers, caching, replication, sharding, queues', essential2027: false, tag: 'Design' },
+        { id: 'p4-cases', title: 'HLD practice: URL shortener, chat service & news feed', essential2027: false, tag: 'Design' },
+        { id: 'p4-apt', title: 'Aptitude, verbal reasoning & timed online assessment drills', essential2027: true, tag: 'Placement' },
+        { id: 'p4-mock', title: 'Weekly mock interviews (coding + CS + explaining AI-assisted code)', essential2027: true, tag: 'Placement' },
+        { id: 'p4-resume', title: '1-page resume, STAR behavioural stories & active applications', essential2027: true, tag: 'Placement' }
+      ]
+    }
+  ];
+
+  const TECH_STACK = {
+    must: [
+      { name: 'Python', role: 'First language, logic, scripting & AI features' },
+      { name: 'Java (21 / 25 LTS)', role: 'Main language for DSA, OOP & Spring Boot backend' },
+      { name: 'SQL (PostgreSQL / MySQL)', role: 'Queries, joins, window functions, indexing' },
+      { name: 'Git, GitHub & Linux CLI', role: 'Daily workflow, branching, shell fluency' }
+    ],
+    should: [
+      { name: 'JS / TypeScript & React basics', role: 'Enough to build a clean UI on top of your API' },
+      { name: 'REST APIs & Testing (JUnit, pytest)', role: 'Reliable endpoints & automated verification' },
+      { name: 'Docker, Cloud (AWS/Azure), CI/CD', role: 'Containerising, automating & shipping live apps' },
+      { name: 'AI in Applications (LLM API, RAG, Evals)', role: 'Prompting, grounding & measuring output quality' }
+    ],
+    skip: [
+      { name: 'C++', role: 'Skip unless pursuing competitive programming' },
+      { name: 'Rust / Go', role: 'Great later; distracts from core placement depth now' },
+      { name: 'Kubernetes in depth', role: 'Overkill at fresher stage; stick to Docker basics' },
+      { name: 'Training ML models from scratch', role: 'Focus on applying & evaluating AI APIs first' }
+    ]
+  };
+
+  const DEFAULT_PROJECTS = [
+    {
+      id: 'proj-0',
+      phase: 'Phase 0',
+      title: 'CLI Expense / Study Tracker App',
+      stack: 'Python, File I/O / JSON, Git',
+      criteria: ['Zero copy-paste code', 'Clean error handling', 'Git commit history', 'Can explain every single line'],
+      checked: [false, false, false, false],
+      url: '',
+      status: 'Not Started'
+    },
+    {
+      id: 'proj-1',
+      phase: 'Phase 2',
+      title: 'Production-Style REST API Service',
+      stack: 'Java 21, Spring Boot, PostgreSQL, JUnit, Auth',
+      criteria: ['Normalised DB schema + diagram', 'JWT/Session login & validation', 'Automated JUnit/integration tests', 'Deployed live with clean README'],
+      checked: [false, false, false, false],
+      url: '',
+      status: 'Not Started'
+    },
+    {
+      id: 'proj-2',
+      phase: 'Phase 3',
+      title: 'AI-Powered Full-Stack App + Eval Harness',
+      stack: 'LLM API, RAG basics, Docker, CI/CD, React UI',
+      criteria: ['Solves a real user problem', 'Eval script measures answer quality', 'Containerised with Dockerfile', 'Live demo + architecture diagram'],
+      checked: [false, false, false, false],
+      url: '',
+      status: 'Not Started'
+    }
+  ];
+
+  const SEED_PROBLEMS = [
+    { id: 'dsa-1', title: 'Contains Duplicate', pattern: 'Arrays & Hashing', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(n) S', edgeCases: 'Empty array, single element, negative numbers', notes: '', nextDue: null, stage: 0, hints: ['A brute force nested loop takes O(n²). Can you trade memory for O(1) lookup?', 'Track elements you have already seen in a HashSet.', 'If set.contains(x) is true, return true immediately.'] },
+    { id: 'dsa-2', title: 'Valid Anagram', pattern: 'Arrays & Hashing', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(1) S (26 chars)', edgeCases: 'Different lengths, repeated chars, Unicode vs lowercase', notes: '', nextDue: null, stage: 0, hints: ['Check lengths first—if unequal, it cannot be an anagram.', 'Use a frequency array of size 26 (or HashMap for Unicode).', 'Increment for string s, decrement for string t; all counts must return to 0.'] },
+    { id: 'dsa-3', title: 'Two Sum', pattern: 'Arrays & Hashing', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(n) S', edgeCases: 'Duplicate values (e.g. [3,3] target 6), negative numbers', notes: '', nextDue: null, stage: 0, hints: ['For each number x, what exact complement do you need?', 'Store value -> index in a HashMap as you iterate once.', 'Look up complement BEFORE inserting current element so you never reuse the same index.'] },
+    { id: 'dsa-4', title: 'Valid Palindrome', pattern: 'Two Pointers', difficulty: 'Easy', lang: 'Python', status: 'New', complexity: 'O(n) T / O(1) S', edgeCases: 'Spaces, punctuation, digits, mixed case, empty string', notes: '', nextDue: null, stage: 0, hints: ['Can you avoid building a second filtered string?', 'Place left pointer at 0 and right at n-1.', 'Skip non-alphanumeric chars with inner while loops, then compare lowercase.'] },
+    { id: 'dsa-5', title: 'Best Time to Buy & Sell Stock', pattern: 'Sliding Window', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(1) S', edgeCases: 'Strictly decreasing prices (profit 0), single day', notes: '', nextDue: null, stage: 0, hints: ['Selling on day i is best if you bought at the lowest price seen BEFORE day i.', 'Track minPrice so far and maxProfit so far in one pass.', 'Update maxProfit = max(maxProfit, price - minPrice).'] },
+    { id: 'dsa-6', title: 'Longest Substring Without Repeating Chars', pattern: 'Sliding Window', difficulty: 'Medium', lang: 'Java', status: 'New', complexity: 'O(n) T / O(k) S', edgeCases: 'All identical chars, all unique, empty string, spaces', notes: '', nextDue: null, stage: 0, hints: ['Maintain a dynamic window [left, right] with unique chars.', 'When right sees a duplicate inside the current window, shrink left.', 'A HashMap of char -> lastIndex lets left jump directly past the duplicate.'] },
+    { id: 'dsa-7', title: 'Valid Parentheses', pattern: 'Stack', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(n) S', edgeCases: 'Odd length, starting with closing bracket, unclosed opens at end', notes: '', nextDue: null, stage: 0, hints: ['The most recently opened bracket must close first (LIFO).', 'Push opening brackets onto a stack; on closing bracket check stack top.', 'At the end, return stack.isEmpty() — don\'t forget leftover opens!'] },
+    { id: 'dsa-8', title: 'Binary Search (Classic)', pattern: 'Binary Search', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(log n) T / O(1) S', edgeCases: 'Target missing, 1 element, overflow in (l+r)/2', notes: '', nextDue: null, stage: 0, hints: ['Always compute mid = l + (r - l) / 2 to avoid integer overflow.', 'Keep loop invariant tight: while (l <= r) with r = mid - 1 / l = mid + 1.', 'Verify termination on size-1 and size-2 arrays by dry run.'] },
+    { id: 'dsa-9', title: 'Reverse Linked List', pattern: 'Linked List', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(1) S', edgeCases: 'null head, single node, two nodes', notes: '', nextDue: null, stage: 0, hints: ['You lose the rest of the list if you overwrite curr.next before saving it.', 'Keep three pointers: prev = null, curr = head, next = curr.next.', 'Point curr.next = prev, advance prev = curr and curr = next.'] },
+    { id: 'dsa-10', title: 'Invert / Max Depth of Binary Tree', pattern: 'Trees', difficulty: 'Easy', lang: 'Java', status: 'New', complexity: 'O(n) T / O(h) S', edgeCases: 'null root, skewed tree (h=n)', notes: '', nextDue: null, stage: 0, hints: ['Define the base case clearly: what should happen when node == null?', 'Solve recursively for left and right subtrees.', 'Space complexity is recursion stack height O(h), O(n) worst case for skewed tree.'] },
+    { id: 'dsa-11', title: 'Kth Largest Element in Array', pattern: 'Heap / PQ', difficulty: 'Medium', lang: 'Java', status: 'New', complexity: 'O(n log k) T / O(k) S', edgeCases: 'Duplicates, k = 1, k = n', notes: '', nextDue: null, stage: 0, hints: ['Sorting takes O(n log n). Can you track only the top k items?', 'Maintain a MIN-heap of size k.', 'If heap size exceeds k, poll the smallest; top of heap is the kth largest.'] },
+    { id: 'dsa-12', title: 'Number of Islands', pattern: 'Graphs', difficulty: 'Medium', lang: 'Java', status: 'New', complexity: 'O(m·n) T / O(m·n) S', edgeCases: 'All water, all land, single row/col, diagonals do NOT count', notes: '', nextDue: null, stage: 0, hints: ['Each unvisited "1" cell starts a new connected component.', 'Run BFS or DFS in 4 directions to sink/mark the whole island visited.', 'Count how many times you kick off a fresh traversal.'] },
+    { id: 'dsa-13', title: 'Climbing Stairs / House Robber', pattern: 'Dynamic Programming', difficulty: 'Medium', lang: 'Java', status: 'New', complexity: 'O(n) T / O(1) S', edgeCases: 'n = 0, n = 1, all zeros', notes: '', nextDue: null, stage: 0, hints: ['State the recurrence: what choice do you have at index i?', 'House Robber: dp[i] = max(dp[i-1], dp[i-2] + nums[i]).', 'Since dp[i] only needs i-1 and i-2, compress array into two variables!'] },
+    { id: 'dsa-14', title: 'Second Highest Salary (SQL)', pattern: 'SQL', difficulty: 'Easy', lang: 'SQL', status: 'New', complexity: 'Index on salary helps', edgeCases: 'Duplicate max salary, only 1 row (return NULL)', notes: '', nextDue: null, stage: 0, hints: ['What if two employees share the highest salary?', 'Use DISTINCT with ORDER BY DESC LIMIT 1 OFFSET 1, or MAX(salary) < (SELECT MAX(salary)...).', 'Wrap in a scalar subquery or DENSE_RANK() CTE so missing 2nd returns NULL.'] },
+    { id: 'dsa-15', title: 'Course Schedule (Cycle Detection)', pattern: 'Graphs', difficulty: 'Medium', lang: 'Java', status: 'New', complexity: 'O(V+E) T / O(V+E) S', edgeCases: 'Disconnected graph, self-loop, no prerequisites', notes: '', nextDue: null, stage: 0, hints: ['Model prerequisites as a directed graph. When is finishing impossible?', 'Use Kahn\'s algorithm (indegree queue) for BFS topological sort.', 'If visited count == numCourses, no cycle exists!'] }
+  ];
+
+  // ==================== QUIZZES (SMART TEST SCORER) ====================
+  const QUIZZES = [
+    {
+      id: 'diagnostic',
+      title: 'Starter Diagnostic (5 Qs)',
+      topic: 'Logic & Basics',
+      targetSec: 300,
+      desc: 'From the mentor prompt: test your dry-run tracing, loops, complexity intuition, edge cases & problem decomposition.',
+      questions: [
+        {
+          id: 'diag-1',
+          topic: 'Logic',
+          prompt: 'Dry run this snippet. What does it print?\n\nx = 2\nfor i in range(1, 5):\n    if i % 2 == 0:\n        x = x + i\n    else:\n        x = x * 2\nprint(x)',
+          options: ['12', '14', '16', '20'],
+          answer: 2,
+          explain: 'i=1 (odd): x=2*2=4 → i=2 (even): x=4+2=6 → i=3 (odd): x=6*2=12 → i=4 (even): x=12+4=16.'
+        },
+        {
+          id: 'diag-2',
+          topic: 'DSA',
+          prompt: 'An array has n = 100,000 elements. You write a nested loop comparing every pair (i, j) with j > i. Roughly how many operations run?',
+          options: ['~100,000 (O(n))', '~1.6 million (O(n log n))', '~5 billion (O(n²))', '~100 trillion (O(n³))'],
+          answer: 2,
+          explain: 'n(n-1)/2 ≈ 5 × 10⁹ operations — this will time out (TLE) on typical 10⁸ ops/sec judges!'
+        },
+        {
+          id: 'diag-3',
+          topic: 'Logic',
+          prompt: 'Before writing code to find the SECOND largest distinct number in a list, which edge case breaks naive sorting solutions?',
+          options: ['A list with negative numbers', 'A list like [5, 5, 5] or [9, 9, 4] with duplicates', 'A list already in ascending order', 'A list with an even number of elements'],
+          answer: 1,
+          explain: 'Naive sorted[-2] returns 9 for [9, 9, 4] and crashes on length < 2. Always check duplicates and empty/single-item inputs.'
+        },
+        {
+          id: 'diag-4',
+          topic: 'Python',
+          prompt: 'What is the output of this Python code?\n\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a), a is b)',
+          options: ['3 False', '4 False', '4 True', '3 True'],
+          answer: 2,
+          explain: 'Assigning b = a copies the reference, NOT the list. Mutating b mutates the exact same object in memory.'
+        },
+        {
+          id: 'diag-5',
+          topic: 'Logic',
+          prompt: 'You want to count how many times each word appears in a 10,000-word article. Which data structure gives the cleanest O(n) solution?',
+          options: ['A sorted array', 'A HashMap / Python dict (word → count)', 'A stack (LIFO)', 'A linked list'],
+          answer: 1,
+          explain: 'HashMap/dict offers O(1) average lookup & update per word, making total counting O(n).'
+        }
+      ]
+    },
+    {
+      id: 'dsa-patterns',
+      title: 'DSA Complexity & Patterns',
+      topic: 'DSA',
+      targetSec: 300,
+      desc: 'Test whether you recognise the RIGHT pattern before jumping into code.',
+      questions: [
+        {
+          id: 'dp-1', topic: 'DSA',
+          prompt: 'You need the maximum sum of ANY contiguous subarray of size k (positive or negative numbers). Best pattern?',
+          options: ['Binary Search', 'Fixed-size Sliding Window', 'Backtracking', 'Union-Find'],
+          answer: 1,
+          explain: 'Add incoming element, subtract outgoing element at i-k. Runs in O(n) time and O(1) space.'
+        },
+        {
+          id: 'dp-2', topic: 'DSA',
+          prompt: 'Finding the shortest path in an UNWEIGHTED graph from source S to target T is best solved with:',
+          options: ['DFS', 'BFS', 'Dijkstra with a min-heap', 'Topological Sort'],
+          answer: 1,
+          explain: 'BFS explores level by level, so the first time it hits T is guaranteed to be the shortest edge count in O(V+E).'
+        },
+        {
+          id: 'dp-3', topic: 'DSA',
+          prompt: 'What is the time complexity of inserting n elements one by one into an empty binary min-heap?',
+          options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'],
+          answer: 1,
+          explain: 'Each push is O(log n), so n pushes take O(n log n). (Bottom-up heapify of an existing array is O(n).)'
+        },
+        {
+          id: 'dp-4', topic: 'DSA',
+          prompt: 'Given a sorted array, why write mid = low + (high - low) / 2 instead of (low + high) / 2 in Java?',
+          options: ['It is faster in the JVM', 'It prevents signed 32-bit integer overflow', 'It handles negative target values', 'It rounds up instead of down'],
+          answer: 1,
+          explain: 'If low and high exceed 2³⁰, low + high overflows to a negative number in Java int.'
+        },
+        {
+          id: 'dp-5', topic: 'DSA',
+          prompt: 'For each day in an array, find how many days you must wait for a warmer temperature. Optimal pattern?',
+          options: ['Monotonic decreasing stack', 'Prefix sums', 'Min-heap', 'Two pointers from ends'],
+          answer: 0,
+          explain: 'Store indices waiting for a warmer day; pop whenever current temp > top temp. Each index pushed/popped once → O(n).'
+        },
+        {
+          id: 'dp-6', topic: 'DSA',
+          prompt: 'When is Dynamic Programming applicable instead of pure Greedy?',
+          options: ['Whenever the input is sorted', 'When overlapping subproblems & optimal substructure exist, and local choices can hurt global optimum', 'Only on trees', 'Only when space is O(1)'],
+          answer: 1,
+          explain: 'Greedy commits to a local optimum; if that choice fails globally (e.g. coin change [1,3,4] for 6), DP explores subproblems.'
+        }
+      ]
+    },
+    {
+      id: 'sql-dbms',
+      title: 'SQL & DBMS Mastery',
+      topic: 'SQL & DBMS',
+      targetSec: 300,
+      desc: 'Common fresher interview traps: NULL handling, JOINs, GROUP BY vs WHERE, indexes & ACID.',
+      questions: [
+        {
+          id: 'sq-1', topic: 'SQL',
+          prompt: 'Which clause filters aggregated groups AFTER GROUP BY runs?',
+          options: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'],
+          answer: 1,
+          explain: 'WHERE filters raw rows before grouping; HAVING filters grouped rows after aggregates like COUNT/AVG.'
+        },
+        {
+          id: 'sq-2', topic: 'SQL',
+          prompt: 'You run: SELECT * FROM emp WHERE bonus != 500; — What happens to rows where bonus IS NULL?',
+          options: ['They are included', 'They are excluded (UNKNOWN evaluates falsy)', 'SQL throws a syntax error', 'They are replaced with 0'],
+          answer: 1,
+          explain: 'Comparisons with NULL return UNKNOWN in three-valued logic. Use IS NULL / IS NOT NULL or COALESCE.'
+        },
+        {
+          id: 'sq-3', topic: 'SQL',
+          prompt: 'How does DENSE_RANK() differ from RANK() when two rows tie for 1st place?',
+          options: ['DENSE_RANK gives next row 2; RANK gives 3', 'DENSE_RANK gives next row 3; RANK gives 2', 'They are identical', 'DENSE_RANK skips NULL rows'],
+          answer: 0,
+          explain: 'Tied top rows: RANK → 1, 1, 3. DENSE_RANK → 1, 1, 2 (no gaps!).'
+        },
+        {
+          id: 'sq-4', topic: 'DBMS',
+          prompt: 'Adding a B-Tree index on a column speeds up reads, but what trade-off does it introduce?',
+          options: ['Breaks ACID durability', 'Slower INSERT/UPDATE/DELETE and extra disk/RAM storage', 'Prevents JOIN queries', 'Makes PRIMARY KEY invalid'],
+          answer: 1,
+          explain: 'Every write must also maintain the B-Tree index structure, plus the index consumes storage.'
+        },
+        {
+          id: 'sq-5', topic: 'DBMS',
+          prompt: 'Which ACID property guarantees that a bank transfer either completely succeeds (debit + credit) or completely rolls back?',
+          options: ['Atomicity', 'Consistency', 'Isolation', 'Durability'],
+          answer: 0,
+          explain: 'Atomicity is "all or nothing". Durability means committed data survives crashes.'
+        },
+        {
+          id: 'sq-6', topic: 'SQL',
+          prompt: 'To return ALL customers including those who have placed ZERO orders, which join do you use?',
+          options: ['INNER JOIN orders', 'customers LEFT JOIN orders', 'CROSS JOIN orders', 'RIGHT JOIN customers'],
+          answer: 1,
+          explain: 'LEFT JOIN keeps every row from the left table (customers) and fills unmatched order columns with NULL.'
+        }
+      ]
+    },
+    {
+      id: 'core-cs',
+      title: 'Java, OOP, OS & Networks',
+      topic: 'Core CS',
+      targetSec: 300,
+      desc: 'Interview staples for product firms, GCCs & higher-tier IT tracks.',
+      questions: [
+        {
+          id: 'cs-1', topic: 'Java & OOP',
+          prompt: 'In Java, what is the critical difference between == and .equals() for String objects?',
+          options: ['Both compare characters identically', '== checks reference identity; .equals() compares character content', '.equals() only works on primitives', '== is case-insensitive'],
+          answer: 1,
+          explain: 'Two new String("hi") objects live at different heap addresses: == is false, .equals() is true.'
+        },
+        {
+          id: 'cs-2', topic: 'OS',
+          prompt: 'Which of these is SHARED among threads within the same process?',
+          options: ['Call stack', 'CPU registers', 'Heap memory & open file descriptors', 'Program counter'],
+          answer: 2,
+          explain: 'Threads share code, heap, and open files, while each thread keeps its own stack, registers, and PC.'
+        },
+        {
+          id: 'cs-3', topic: 'OS',
+          prompt: 'Which four Coffman conditions must ALL hold simultaneously for a deadlock to occur?',
+          options: ['Starvation, Paging, Thrashing, Preemption', 'Mutual exclusion, Hold & wait, No preemption, Circular wait', 'Atomicity, Consistency, Isolation, Durability', 'Mutex, Semaphore, Spinlock, Barrier'],
+          answer: 1,
+          explain: 'Breaking ANY one of those four conditions prevents deadlock (e.g., global lock ordering breaks circular wait).'
+        },
+        {
+          id: 'cs-4', topic: 'Networks',
+          prompt: 'What is the FIRST network step when you type https://example.com in a browser (empty caches)?',
+          options: ['Send HTTP GET directly', 'Perform DNS lookup to resolve domain to IP address', 'Open a TLS session first', 'Run TCP three-way handshake with the domain name'],
+          answer: 1,
+          explain: 'DNS resolves hostname → IP, then TCP 3-way handshake, then TLS handshake, then HTTP request/response.'
+        },
+        {
+          id: 'cs-5', topic: 'Networks',
+          prompt: 'HTTP status code 401 vs 403 means:',
+          options: ['401 = Not Found, 403 = Rate Limited', '401 = Unauthenticated (who are you?), 403 = Forbidden (authenticated, not allowed)', '401 = Server Error, 403 = Bad Gateway', 'They mean the same thing'],
+          answer: 1,
+          explain: '401 asks for valid credentials; 403 knows who you are but denies permission for that resource.'
+        },
+        {
+          id: 'cs-6', topic: 'Java & OOP',
+          prompt: 'If you override equals() in a Java class used as a HashMap key, what MUST you also override?',
+          options: ['toString()', 'finalize()', 'hashCode()', 'clone()'],
+          answer: 2,
+          explain: 'Equal objects must produce the same hashCode(); otherwise HashMap looks in the wrong bucket and misses the key.'
+        }
+      ]
+    },
+    {
+      id: 'ai-sysdesign',
+      title: 'System Design & AI Literacy',
+      topic: 'System Design & AI',
+      targetSec: 300,
+      desc: 'Modern 2027/2028 hiring checks both basic scaling trade-offs and whether you verify AI output.',
+      questions: [
+        {
+          id: 'ai-1', topic: 'AI Literacy',
+          prompt: 'An AI assistant writes a Python function that divides total / count and says "looks production-ready." What is the FIRST check a strong fresher performs?',
+          options: ['Ship it because AI rarely makes arithmetic errors', 'Test edge cases (count=0, negative/empty inputs, types) and inspect error handling', 'Convert it to C++ for speed', 'Add more comments so it looks clean'],
+          answer: 1,
+          explain: 'Employers actively test whether you critically review, test, and verify AI-generated code instead of blindly accepting it.'
+        },
+        {
+          id: 'ai-2', topic: 'System Design',
+          prompt: 'Your app has 100× more reads than writes and the database CPU is pegged at 95%. Simplest first step?',
+          options: ['Rewrite the backend in Rust', 'Add read caching (e.g., Redis) + check missing DB indexes', 'Shard immediately into 16 databases', 'Disable HTTPS to save CPU'],
+          answer: 1,
+          explain: 'Always start with indexing + caching before expensive sharding or rewrites.'
+        },
+        {
+          id: 'ai-3', topic: 'AI Literacy',
+          prompt: 'In an application using RAG (Retrieval-Augmented Generation), what problem does RAG primarily reduce?',
+          options: ['Database deadlocks', 'Model hallucinations on private/recent facts by grounding answers in retrieved docs', 'CSS layout bugs', 'TCP packet loss'],
+          answer: 1,
+          explain: 'RAG retrieves relevant context chunks at query time and feeds them to the LLM so answers stay grounded.'
+        },
+        {
+          id: 'ai-4', topic: 'System Design',
+          prompt: 'Why use a message queue (like RabbitMQ/Kafka) when a user uploads a video to convert?',
+          options: ['So the HTTP request returns quickly while background workers process asynchronously', 'To replace the SQL database permanently', 'To store images in DNS', 'To encrypt user passwords'],
+          answer: 0,
+          explain: 'Queues decouple producers from heavy consumers, smooth traffic spikes, and allow safe retries.'
+        },
+        {
+          id: 'ai-5', topic: 'System Design',
+          prompt: 'Which HTTP method should create a new idempotent update at a known resource URL /users/42?',
+          options: ['POST /users/42', 'PUT /users/42', 'GET /users/42?update=1', 'TRACE /users/42'],
+          answer: 1,
+          explain: 'PUT replaces the resource at a specific URI and is idempotent (repeating it leaves the same final state).'
+        },
+        {
+          id: 'ai-6', topic: 'AI Literacy',
+          prompt: 'You built a RAG chatbot project for your resume. What makes it stand out in a 2027/2028 interview?',
+          options: ['Claiming it uses 10 different LLM wrappers', 'Having an automated eval set that measures accuracy/groundedness, latency & failure cases', 'Hiding the prompt in a giant unreadable file', 'Never showing limitations'],
+          answer: 1,
+          explain: 'Measuring answer quality (evals) and explaining trade-offs clearly separates engineers from tutorial-copiers.'
+        }
+      ]
+    }
+  ];
+
+  // ==================== VERIFIED RESOURCES (Dec 2026) ====================
+  const RESOURCES = [
+    { id: 'r-cs50p', title: 'CS50P — Intro to Programming with Python', cat: 'Python & Logic', phase: 'Phase 0', cost: 'Free', url: 'https://cs50.harvard.edu/python/', note: 'Harvard OpenCourseWare. Problem sets + free audit.' },
+    { id: 'r-cs50x', title: 'CS50x — Intro to Computer Science', cat: 'Core CS', phase: 'Phase 0', cost: 'Free', url: 'https://cs50.harvard.edu/x/', note: 'Best big-picture CS foundation; free OCW / audit.' },
+    { id: 'r-missing', title: 'MIT Missing Semester', cat: 'Tooling', phase: 'Phase 0', cost: 'Free', url: 'https://missing.csail.mit.edu/', note: 'Shell, Git, editors, debugging — tools college skips.' },
+    { id: 'r-progit', title: 'Pro Git Book', cat: 'Tooling', phase: 'Phase 0', cost: 'Free', url: 'https://git-scm.com/book', note: 'Official free Git book online.' },
+    { id: 'r-gitbranch', title: 'Learn Git Branching', cat: 'Tooling', phase: 'Phase 0', cost: 'Free', url: 'https://learngitbranching.js.org/', note: 'Interactive sandbox for branches, rebase & merge.' },
+    { id: 'r-helsinki', title: 'University of Helsinki Java MOOC', cat: 'Java', phase: 'Phase 1', cost: 'Free', url: 'https://java-programming.mooc.fi/', note: 'Parts I & II with real IDE exercises — gold standard free Java.' },
+    { id: 'r-neetcode', title: 'NeetCode 150 & Roadmap', cat: 'DSA', phase: 'Phase 1–3', cost: 'Freemium', url: 'https://neetcode.io/practice/practice/neetcode150', note: 'Problem list & video solutions are free; extra courses are Pro.' },
+    { id: 'r-striver', title: 'Striver\'s A2Z DSA Sheet', cat: 'DSA', phase: 'Phase 1–3', cost: 'Free', url: 'https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet', note: 'Structured A-to-Z sheet tailored to Indian placements.' },
+    { id: 'r-visualgo', title: 'VisuAlgo', cat: 'DSA', phase: 'Phase 1–2', cost: 'Free', url: 'https://visualgo.net/', note: 'Animated visualizations of trees, graphs, sorting & heaps.' },
+    { id: 'r-sqlbolt', title: 'SQLBolt', cat: 'SQL & DBMS', phase: 'Phase 1', cost: 'Free', url: 'https://sqlbolt.com/', note: 'Fast interactive browser lessons for core SQL syntax.' },
+    { id: 'r-lcsql50', title: 'LeetCode SQL 50 Study Plan', cat: 'SQL & DBMS', phase: 'Phase 1–2', cost: 'Free', url: 'https://leetcode.com/studyplan/top-sql-50/', note: 'Curated 50 interview SQL questions (joins, windows, NULL traps).' },
+    { id: 'r-useindex', title: 'Use The Index, Luke', cat: 'SQL & DBMS', phase: 'Phase 2', cost: 'Free', url: 'https://use-the-index-luke.com/', note: 'Developer guide to SQL indexing & query performance.' },
+    { id: 'r-spring', title: 'Official Spring Boot Guides', cat: 'Backend & Web', phase: 'Phase 2', cost: 'Free', url: 'https://spring.io/guides/', note: 'Official step-by-step REST, Data JPA, Security & testing guides.' },
+    { id: 'r-react', title: 'Official React Documentation', cat: 'Backend & Web', phase: 'Phase 2–3', cost: 'Free', url: 'https://react.dev/', note: 'Modern hooks-first interactive docs when adding a UI.' },
+    { id: 'r-ostep', title: 'Operating Systems: Three Easy Pieces (OSTEP)', cat: 'Core CS', phase: 'Phase 3', cost: 'Free', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', note: 'Legendary free textbook chapters: virtualization, concurrency, persistence.' },
+    { id: 'r-kurose', title: 'Kurose & Ross Networking Site', cat: 'Core CS', phase: 'Phase 3', cost: 'Free Lectures', url: 'https://gaia.cs.umass.edu/kurose_ross/', note: 'Companion lectures & labs for Computer Networking: A Top-Down Approach.' },
+    { id: 'r-beej', title: 'Beej\'s Guide to Network Programming', cat: 'Core CS', phase: 'Phase 3', cost: 'Free', url: 'https://beej.us/', note: 'Friendly deep-dive into sockets and networking.' },
+    { id: 'r-hpbn', title: 'High Performance Browser Networking', cat: 'Core CS', phase: 'Phase 3', cost: 'Free', url: 'https://hpbn.co/', note: 'TCP, TLS, HTTP/2 & WebSockets for web engineers.' },
+    { id: 'r-owasp', title: 'OWASP Cheat Sheet Series', cat: 'Backend & Web', phase: 'Phase 2–3', cost: 'Free', url: 'https://cheatsheetseries.owasp.org/', note: 'Concise security checklists for APIs, auth & AI apps.' },
+    { id: 'r-sdp', title: 'System Design Primer (GitHub)', cat: 'System Design', phase: 'Phase 4', cost: 'Free', url: 'https://github.com/donnemartin/system-design-primer', note: 'Standard free HLD & LLD guide with diagrams & flashcards.' },
+    { id: 'r-tih', title: 'Tech Interview Handbook', cat: 'Placement', phase: 'Phase 4', cost: 'Free', url: 'https://techinterviewhandbook.org/', note: 'Resumes, behavioural stories & coding interview guides.' },
+    { id: 'r-roadmap', title: 'roadmap.sh', cat: 'Placement', phase: 'All', cost: 'Free', url: 'https://roadmap.sh/', note: 'Visual skill maps for Backend, Java, SQL, Docker, AI Engineer.' }
+  ];
+
+  const CHEATSHEETS = [
+    {
+      id: 'cs-patterns',
+      title: 'DSA Pattern Trigger Matrix',
+      subtitle: 'Read the clue → pick the right approach before coding',
+      body: `
+• Sorted array + find target / min valid value  →  Binary Search  O(log n)
+• Contiguous subarray / substring + max/min/count  →  Sliding Window  O(n)
+• Sorted array or palindrome + pair from both ends  →  Two Pointers  O(n)
+• Frequency, duplicate, or "find pair summing to K"  →  HashMap / HashSet  O(n)
+• Next greater/smaller element, balanced brackets  →  Monotonic Stack  O(n)
+• Top K / Kth largest / merge K sorted lists  →  Heap / PriorityQueue  O(n log k)
+• All permutations, combinations, subsets  →  Backtracking (choose → explore → undo)
+• Shortest path (unweighted grid/graph)  →  BFS  O(V+E)
+• Shortest path (non-negative weights)  →  Dijkstra  O((V+E) log V)
+• Ordering with dependencies / cycle in DAG  →  Topological Sort (Kahn's BFS)
+• Connected components / cycle in undirected graph  →  Union-Find (DSU) or DFS
+• Overlapping choices + min/max/ways count  →  Dynamic Programming (state + transition)`
+    },
+    {
+      id: 'cs-rosetta',
+      title: 'Python ↔ Java Quick Rosetta Stone',
+      subtitle: 'Bridge Phase 0 Python logic directly into Phase 1 Java',
+      body: `Dynamic list:    Python: arr = []; arr.append(x)        | Java: List<Integer> arr = new ArrayList<>(); arr.add(x);
+Hash map:        Python: d = {}; d.get(k, 0)            | Java: Map<String,Integer> m = new HashMap<>(); m.getOrDefault(k, 0);
+Hash set:        Python: s = set(); x in s              | Java: Set<Integer> s = new HashSet<>(); s.contains(x);
+Stack / Queue:   Python: deque(); append/pop/popleft    | Java: ArrayDeque<Integer> q = new ArrayDeque<>(); push/pop/poll;
+Min-Heap:        Python: heapq.heappush/heappop         | Java: PriorityQueue<Integer> pq = new PriorityQueue<>();
+String build:    Python: "".join(parts)                 | Java: StringBuilder sb = new StringBuilder(); sb.append(...);
+Compare strings: Python: a == b                         | Java: a.equals(b)  (NEVER use == for content!)`
+    },
+    {
+      id: 'cs-sql',
+      title: 'SQL Execution Order & Window Functions',
+      subtitle: 'Why WHERE cannot see aliases & how to nail LeetCode SQL 50',
+      body: `Logical Execution Order:
+  1. FROM / JOIN   →  2. WHERE   →  3. GROUP BY   →  4. HAVING   →  5. SELECT   →  6. DISTINCT   →  7. ORDER BY   →  8. LIMIT
+
+Window Functions (keep every row, compute across a partition):
+  • ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC)  → 1, 2, 3, 4
+  • RANK()       OVER (PARTITION BY dept ORDER BY salary DESC)  → 1, 1, 3, 4
+  • DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)  → 1, 1, 2, 3
+  • LAG(val, 1)  / LEAD(val, 1) OVER (ORDER BY dt)              → previous / next row
+
+NULL Traps to Check Every Time:
+  • Use IS NULL / IS NOT NULL (never = NULL or != NULL)
+  • NOT IN (subquery) returns 0 rows if subquery yields ANY NULL — prefer NOT EXISTS!`
+    },
+    {
+      id: 'cs-url',
+      title: 'Core CS: "What Happens When You Open a URL?"',
+      subtitle: 'The #1 fresher networking + systems interview question',
+      body: `1. Browser parses URL (scheme https, host, path, query).
+2. Cache lookup: browser cache → OS cache → router → ISP DNS resolver.
+3. DNS resolution (recursive/iterative) resolves domain name → server IP address.
+4. TCP 3-way handshake (SYN → SYN-ACK → ACK) establishes reliable connection.
+5. TLS handshake negotiates cipher suite, verifies certificate, derives session keys.
+6. Browser sends HTTP GET request (headers, cookies, User-Agent).
+7. Reverse proxy / Load balancer routes request to healthy backend server (Spring Boot).
+8. Server queries cache/DB (PostgreSQL), builds JSON/HTML response with status code (200/401/403/404/500).
+9. Browser parses HTML/CSS/JS, constructs DOM + CSSOM → renders pixels on screen.`
+    },
+    {
+      id: 'cs-ai',
+      title: 'AI Code Verification Checklist (2027/2028 Hiring)',
+      subtitle: 'Interviewers allow AI tools—and reject candidates who blindly paste',
+      body: `Before accepting ANY AI-generated code or explanation:
+  [ ] Correctness: Trace a small example by hand line by line.
+  [ ] Edge cases: Empty input, null/None, single item, duplicates, negative values, integer overflow.
+  [ ] Complexity: Can you state exact Time and Space Big-O and defend why?
+  [ ] Security: Any hardcoded secrets, SQL injection (string concat), missing auth checks, unvalidated input?
+  [ ] Hallucinations: Do the library methods/flags actually exist in Java 21 / current version?
+  [ ] Explain-back test: Close the AI window and explain what every block does in plain English.`
+    }
+  ];
+
+  const DEFAULT_METHODS = [
+    { id: 'm1', title: 'One Concept at a Time', desc: 'Plain explanation → tiny example → write it yourself before moving on.' },
+    { id: 'm2', title: 'Hint Ladder (No Full Code First)', desc: 'Write your own approach first; unlock Hint 1 → Hint 2 → Hint 3 only when stuck.' },
+    { id: 'm3', title: 'Complexity + Edge Case Gate', desc: 'Never mark solved until you state Time/Space Big-O and test 3 edge cases.' },
+    { id: 'm4', title: 'Feynman Explain-Back', desc: 'Close notes and explain the concept out loud or in the scratchpad as if teaching a friend.' },
+    { id: 'm5', title: 'Spaced Revision (1 → 3 → 7 → 21 Days)', desc: 'Re-solve failed or shaky problems on Days 1, 3, 7, and 21 until truly automatic.' },
+    { id: 'm6', title: 'Learning Mode vs Project Mode', desc: 'Learning mode: zero AI code generation. Project mode: AI allowed ONLY if you test, debug & explain every line.' }
+  ];
+
+  // ==================== DEFAULT STATE ====================
+  function createDefaultState() {
+    return {
+      profile: {
+        name: 'Future SDE',
+        gradYear: 2028,
+        target: 'Product Company',
+        dailyHours: 3,
+        daysPerWeek: 6,
+        reviewDay: 0, // 0 = Sunday
+        currentPhase: 0,
+        os: 'Windows / WSL2 or Linux',
+        learningMode: 'learning' // 'learning' | 'project'
+      },
+      activeTab: 'today',
+      completedTopics: {}, // topicId: true
+      dailyLogs: {}, // 'YYYY-MM-DD': { blocksDone: {}, minutes: 0, note: '' }
+      problems: SEED_PROBLEMS.map(p => ({ ...p })),
+      projects: DEFAULT_PROJECTS.map(p => ({ ...p, checked: [...p.checked] })),
+      resourceDone: {}, // id: true
+      quizHistory: [], // { id, quizId, title, date, scorePct, weightedPct, timeSec, targetSec, overconfident, underconfident, topicStats }
+      externalTests: [], // { id, name, date, score, maxScore, topic, minutes, note }
+      weakTopics: {}, // topicName: count
+      notes: '',
+      timer: { secondsLeft: 25 * 60, durationSec: 25 * 60, running: false, label: 'Focus Block' },
+      streakBest: 0
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      const def = createDefaultState();
+      return {
+        ...def,
+        ...parsed,
+        profile: { ...def.profile, ...(parsed.profile || {}) },
+        timer: { ...def.timer, running: false }
+      };
+    } catch {
+      return createDefaultState();
+    }
+  }
+
+  let state = loadState();
+  let timerInterval = null;
+  let activeQuiz = null; // transient quiz runner state
+  let activeResourceFilter = { q: '', cat: 'All', phase: 'All' };
+  let activePracticeFilter = { q: '', pattern: 'All', status: 'All', onlyDue: false };
+  let expandedHints = {}; // problemId: count
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, timer: { ...state.timer, running: false } }));
+    } catch (e) {
+      // Storage full or unavailable
+    }
+  }
+
+  function todayStr(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function addDaysStr(days) {
+    return todayStr(days);
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toast(msg, tone = 'info') {
+    const root = document.getElementById('toast-root');
+    const el = document.createElement('div');
+    const colorClass = tone === 'success'
+      ? 'border-[var(--success)]'
+      : tone === 'warning'
+      ? 'border-[var(--warning)]'
+      : tone === 'error'
+      ? 'border-[var(--error)]'
+      : 'border-[var(--primary)]';
+    el.className = `toast-enter pointer-events-auto px-3.5 py-2.5 rounded-lg bg-[var(--card)] border ${colorClass} shadow-lg text-xs text-[var(--foreground)] flex items-center gap-2`;
+    el.textContent = msg;
+    root.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 200ms'; setTimeout(() => el.remove(), 220); }, 2600);
+  }
+
+  function openModal(html) {
+    const root = document.getElementById('modal-root');
+    const panel = document.getElementById('modal-panel');
+    panel.innerHTML = html;
+    root.classList.remove('hidden');
+    root.classList.add('flex');
+  }
+
+  function closeModal() {
+    const root = document.getElementById('modal-root');
+    root.classList.add('hidden');
+    root.classList.remove('flex');
+  }
+
+  document.getElementById('modal-root').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-root') closeModal();
+  });
+
+  // ==================== METRICS & AUTO-ADAPTING ENGINE ====================
+
+  function getDueProblems() {
+    const today = todayStr();
+    return state.problems.filter(p => p.nextDue && p.nextDue <= today && p.status !== 'Mastered');
+  }
+
+  function getTopWeakTopics(limit = 3) {
+    return Object.entries(state.weakTopics || {})
+      .filter(([, count]) => count > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit);
+  }
+
+  function getStreak() {
+    let streak = 0;
+    for (let i = 0; i < 365; i++) {
+      const k = todayStr(-i);
+      const log = state.dailyLogs[k];
+      const active = log && ((log.minutes || 0) >= 15 || Object.values(log.blocksDone || {}).some(Boolean));
+      if (active) streak++;
+      else if (i > 0) break;
+    }
+    if (streak > state.streakBest) state.streakBest = streak;
+    return streak;
+  }
+
+  function getTotalMinutesLogged() {
+    return Object.values(state.dailyLogs).reduce((acc, l) => acc + (l.minutes || 0), 0);
+  }
+
+  function getTopicsForTrack() {
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const all = ROADMAP_PHASES.flatMap(ph => ph.topics);
+    return is2027 ? all.filter(t => t.essential2027) : all;
+  }
+
+  function getReadinessScore() {
+    const relevantTopics = getTopicsForTrack();
+    const doneTopics = relevantTopics.filter(t => state.completedTopics[t.id]).length;
+    const topicPct = relevantTopics.length ? doneTopics / relevantTopics.length : 0;
+
+    const solved = state.problems.filter(p => ['Solved w/ Hint', 'Understood', 'Mastered'].includes(p.status)).length;
+    const dsaPct = Math.min(1, solved / 50); // scaled meaningfully so progress feels responsive (250-300 long-term goal)
+
+    const projChecks = state.projects.flatMap(p => p.checked);
+    const projPct = projChecks.length ? projChecks.filter(Boolean).length / projChecks.length : 0;
+
+    const quizPct = state.quizHistory.length
+      ? (state.quizHistory.slice(-5).reduce((a, q) => a + q.weightedPct, 0) / Math.min(5, state.quizHistory.length)) / 100
+      : 0;
+
+    return Math.round((topicPct * 0.4 + dsaPct * 0.25 + projPct * 0.2 + quizPct * 0.15) * 100);
+  }
+
+  function buildAdaptiveStrategy() {
+    const hrs = Number(state.profile.dailyHours) || 2;
+    const totalMin = Math.round(hrs * 60);
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const isReviewDay = new Date().getDay() === Number(state.profile.reviewDay);
+    const dueCount = getDueProblems().length;
+    const weak = getTopWeakTopics(2);
+    const phase = ROADMAP_PHASES[Math.min(ROADMAP_PHASES.length - 1, Number(state.profile.currentPhase) || 0)];
+
+    // Next uncompleted topic in current phase (or overall)
+    const nextTopic = phase.topics.find(t => !state.completedTopics[t.id] && (!is2027 || t.essential2027))
+      || ROADMAP_PHASES.flatMap(p => p.topics).find(t => !state.completedTopics[t.id] && (!is2027 || t.essential2027));
+
+    let modeName = 'Standard Balanced (40/30/20/10)';
+    let modeReason = '';
+    let blocks = [];
+
+    if (isReviewDay) {
+      modeName = 'Weekly Review & Re-Solve Day';
+      modeReason = 'Auto-triggered by your scheduled review day. Re-solve shaky problems cold and audit weak areas.';
+      const p1 = Math.max(15, Math.round(totalMin * 0.45));
+      const p2 = Math.max(10, Math.round(totalMin * 0.25));
+      const p3 = Math.max(10, Math.round(totalMin * 0.15));
+      const p4 = Math.max(5, totalMin - p1 - p2 - p3);
+      blocks = [
+        { id: 'rev-1', cat: 'Spaced Review', mins: p1, title: dueCount ? `Re-solve ${Math.min(dueCount, 4)} due problems without peeking` : 'Re-solve 2 previously solved problems from scratch', detail: 'State Time/Space Big-O & 3 edge cases before checking notes.' },
+        { id: 'rev-2', cat: 'Weak Spot Drill', mins: p2, title: weak.length ? `Patch weak area: ${weak[0][0]}` : 'Take 1 Smart Test Scorer quiz', detail: 'Use confidence calibration to spot blind spots.' },
+        { id: 'rev-3', cat: 'Core CS', mins: p3, title: 'Feynman explain-back on 1 core concept', detail: 'Close tabs and write it plainly in Mentor Sync scratchpad.' },
+        { id: 'rev-4', cat: 'Planning', mins: p4, title: 'Weekly audit & GitHub history check', detail: 'Export progress log and preview next week\'s milestone.' }
+      ];
+    } else if (hrs <= 1.0) {
+      modeName = 'Micro-Consistency Mode (Protect the Streak)';
+      modeReason = `Only ${hrs}h today — zero context switching. High-ROI recall beats starting a huge new topic.`;
+      const p1 = Math.max(15, Math.round(totalMin * 0.65));
+      const p2 = Math.max(10, totalMin - p1);
+      blocks = [
+        { id: 'mic-1', cat: 'DSA', mins: p1, title: dueCount ? `Clear ${Math.min(dueCount, 2)} due revision problem(s)` : '1 focused logic / Easy DSA problem', detail: 'Write approach first, dry-run on 2 inputs, check edge cases.' },
+        { id: 'mic-2', cat: 'Revision', mins: p2, title: weak.length ? `10-min flash review: ${weak[0][0]}` : 'Read 1 cheat sheet card & explain it back', detail: 'Minimum effective dose to keep long-term retention alive.' }
+      ];
+    } else if (hrs <= 2.5) {
+      modeName = is2027 ? 'Compact 2027 Fast-Track (Focus Core)' : 'Steady Daily Builder (40/30/20/10)';
+      modeReason = is2027
+        ? 'Graduating 2027: cutting breadth to lock down Java, Core DSA patterns, SQL, OOP, DBMS & 1 flagship project.'
+        : 'Balanced rhythm preserving daily DSA reps, hands-on building, and retention.';
+      const dsa = Math.round(totalMin * 0.4);
+      const build = Math.round(totalMin * 0.3);
+      const core = Math.round(totalMin * 0.2);
+      const rev = Math.max(10, totalMin - dsa - build - core);
+      blocks = [
+        { id: 'std-dsa', cat: 'DSA', mins: dsa, title: dueCount ? `1 due review + 1 new pattern problem` : `2 pattern problems (${phase.num === 0 ? 'Logic/Python' : 'Java'})`, detail: 'No peeking! Use the hint ladder step-by-step only after trying.' },
+        { id: 'std-bld', cat: 'Building', mins: build, title: nextTopic ? `Hands-on: ${nextTopic.title}` : 'Advance your current portfolio project', detail: 'Write code yourself in Learning Mode; write tests & commit cleanly.' },
+        { id: 'std-cs', cat: 'Core CS & SQL', mins: core, title: weak.length ? `Target weak topic: ${weak[0][0]}` : 'SQLBolt / SQL 50 (2 queries) or 1 Core CS note', detail: 'Check NULL traps, indexing, or OS/Network fundamentals.' },
+        { id: 'std-rev', cat: 'Revision', mins: rev, title: 'Explain-back summary + log progress', detail: 'Update spaced-revision dates & 1 line of what broke today.' }
+      ];
+    } else {
+      modeName = hrs >= 5 ? 'Deep Sprint Mode (High-Output)' : 'Optimal Growth Rhythm (40/30/20/10)';
+      modeReason = hrs >= 5
+        ? `${hrs}h deep block unlocked! Split into two clean energy waves with a mock/timed test to simulate real hiring pressure.`
+        : `Sweet spot (${hrs}h/day) — full 40% DSA / 30% Build / 20% Core CS & SQL / 10% Revision & Comms split.`;
+      const dsa = Math.round(totalMin * 0.4);
+      const build = Math.round(totalMin * 0.3);
+      const core = Math.round(totalMin * 0.2);
+      const rev = Math.max(15, totalMin - dsa - build - core);
+      blocks = [
+        { id: 'opt-dsa', cat: 'DSA', mins: dsa, title: `Deep DSA block: ${dueCount ? `${Math.min(dueCount, 2)} due reviews + ` : ''}${hrs >= 5 ? '3 problems (1 timed)' : '2 problems + dry run'}`, detail: 'Time yourself on at least 1 unseen problem (20m Easy / 35m Medium).' },
+        { id: 'opt-bld', cat: 'Building', mins: build, title: nextTopic ? `Build & Practice: ${nextTopic.title}` : 'Ship a real feature + tests for your active project', detail: 'Real IDE, real Git commits. In Project Mode, review every AI line!' },
+        { id: 'opt-cs', cat: 'Core CS & SQL', mins: core, title: weak.length ? `Weak-area drill (${weak[0][0]}) + SQL` : 'SQL window/join practice + Core CS chapter (OSTEP/DBMS/Net)', detail: 'One concept deeply understood > five skimmed videos.' },
+        { id: 'opt-rev', cat: 'Revision & Comms', mins: rev, title: hrs >= 5 ? '1 Smart Test quiz + STAR story + GitHub cleanup' : 'Spaced revision queue + explain-back + mock prompt', detail: 'Practice articulating trade-offs clearly like an interviewer is listening.' }
+      ];
+    }
+
+    // Estimate split percentages for chart
+    const split = { dsa: 0, build: 0, core: 0, rev: 0 };
+    blocks.forEach(b => {
+      if (b.cat.includes('DSA') || b.cat.includes('Spaced')) split.dsa += b.mins;
+      else if (b.cat.includes('Build')) split.build += b.mins;
+      else if (b.cat.includes('Core') || b.cat.includes('Weak')) split.core += b.mins;
+      else split.rev += b.mins;
+    });
+
+    const pacingNote = is2027
+      ? `2027 Compressed Track · ~${(hrs * state.profile.daysPerWeek).toFixed(1)} hrs/week`
+      : `2028 Full Track (18 mo) · ~${(hrs * state.profile.daysPerWeek).toFixed(1)} hrs/week`;
+
+    return { modeName, modeReason, blocks, split, totalMin, pacingNote, nextTopic, isReviewDay, dueCount, weak };
+  }
+
+  function generateTwoWeekPlan() {
+    const hrs = Number(state.profile.dailyHours) || 2;
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const focus = is2027 ? 'Java + Core DSA + SQL Sprint' : 'Phase 0 Foundations + Logic';
+    const dMins = Math.round(hrs * 60);
+    const days = [];
+    for (let i = 1; i <= 14; i++) {
+      const isRev = i === 7 || i === 14;
+      let task = '';
+      if (isRev) {
+        task = `Weekly Review Day: re-solve shaky problems cold, run 1 Smart Test Scorer quiz, audit weak areas.`;
+      } else if (is2027) {
+        const items = [
+          'Java syntax/OOP basics + 2 Easy Array problems + SQL SELECT/WHERE',
+          'Java Collections (List/Map/Set) + Two Pointers + SQL GROUP BY/HAVING',
+          'Java Exceptions & Generics + Sliding Window intro + SQL INNER/LEFT JOIN',
+          'Binary Search pattern + SQL subqueries & NULL traps + start Project repo',
+          'Stack/Queue basics + Valid Parentheses + DBMS keys & normalisation',
+          'Linked List reversal/cycle + timed 20-min unseen Easy test + REST design',
+          'Java Streams & HashMap internals + 2 Medium Hashing Qs + SQL window functions',
+          'Recursion dry runs + Tree traversals intro + Spring Boot Hello REST endpoint',
+          'BFS/DFS on trees + Heap/PQ intro + connect Spring Boot to PostgreSQL',
+          '2 timed Easy/Medium DSA Qs + JUnit test + DBMS indexing B-Tree notes',
+          'Re-solve Day 1–6 missed patterns + API validation + mock interview Q&A',
+          'Full 45-min mock assessment (DSA + SQL + Core CS) + README cleanup'
+        ];
+        task = items[(i - 1 - (i > 7 ? 1 : 0)) % items.length];
+      } else {
+        const items = [
+          'Python variables, types, conditions + 3 dry-run logic puzzles + Git install',
+          'Loops & pattern printing (nested loops) + Git init/add/commit practice',
+          'Functions, arguments & return values + Linux CLI navigation (cd/ls/grep)',
+          'Python lists & slicing + 2 Easy array logic drills + branch/merge sandbox',
+          'Python dicts & sets + word frequency counter + explain-back notes',
+          'Error handling, file I/O & small script + commit to GitHub with README',
+          'Basic OOP classes in Python + design CLI Expense Tracker data model',
+          'Build CLI add/list/filter commands (NO copy-paste, pure Learning Mode)',
+          'Add JSON persistence + input validation + edge-case testing checklist',
+          'Dry-run & refactor functions + Linux pipes/redirection mini lab',
+          'Code review your own CLI app: readability, naming, edge cases',
+          'Exit test rehearsal: explain every single line of your CLI app aloud'
+        ];
+        task = items[(i - 1 - (i > 7 ? 1 : 0)) % items.length];
+      }
+      days.push({ day: i, week: i <= 7 ? 1 : 2, isRev, mins: dMins, task });
+    }
+    return {
+      focus,
+      week1Goal: is2027 ? 'Complete core Java collections, 12+ pattern problems, SQL JOIN/GROUP BY, and init Spring Boot repo.' : 'Write clean Python logic scripts, learn basic Git/Linux CLI, and trace loops without guessing.',
+      week2Goal: is2027 ? 'Solve 1 unseen Easy problem in ≤20 min, ship first DB-backed endpoint, score ≥75% on SQL quiz.' : 'Ship your zero-copy CLI app to GitHub with error handling and explain every line clearly.',
+      days
+    };
+  }
+
+  // ==================== TIMER ====================
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function toggleTimer() {
+    if (state.timer.running) {
+      clearInterval(timerInterval);
+      state.timer.running = false;
+    } else {
+      state.timer.running = true;
+      timerInterval = setInterval(() => {
+        if (state.timer.secondsLeft > 0) {
+          state.timer.secondsLeft--;
+          const el = document.getElementById('timer-display');
+          if (el) el.textContent = formatTime(state.timer.secondsLeft);
+        } else {
+          clearInterval(timerInterval);
+          state.timer.running = false;
+          const logged = Math.round(state.timer.durationSec / 60);
+          logMinutes(logged);
+          toast(`Timer complete! Logged +${logged} minutes.`, 'success');
+          render();
+        }
+      }, 1000);
+    }
+    updateTimerButtons();
+  }
+
+  function resetTimer(mins) {
+    clearInterval(timerInterval);
+    state.timer.running = false;
+    if (mins) {
+      state.timer.durationSec = mins * 60;
+    }
+    state.timer.secondsLeft = state.timer.durationSec;
+    const el = document.getElementById('timer-display');
+    if (el) el.textContent = formatTime(state.timer.secondsLeft);
+    updateTimerButtons();
+  }
+
+  function updateTimerButtons() {
+    const btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = state.timer.running ? 'Pause' : 'Start';
+  }
+
+  function logMinutes(mins) {
+    const k = todayStr();
+    if (!state.dailyLogs[k]) state.dailyLogs[k] = { blocksDone: {}, minutes: 0 };
+    state.dailyLogs[k].minutes = Math.max(0, (state.dailyLogs[k].minutes || 0) + mins);
+    saveState();
+    updateChrome();
+  }
+
+  // ==================== NAVIGATION & CHROME ====================
+  function updateChrome() {
+    const readiness = getReadinessScore();
+    const streak = getStreak();
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const hrs = Number(state.profile.dailyHours).toFixed(1);
+
+    const setEl = (id, text) => { const e = document.getElementById(id); if (e) e.textContent = text; };
+    setEl('sidebar-readiness-val', `${readiness}%`);
+    const bar = document.getElementById('sidebar-readiness-bar');
+    if (bar) bar.style.width = `${readiness}%`;
+    setEl('sidebar-mode-badge', is2027 ? '2027 Fast-Track' : '2028 18-mo Track');
+    setEl('sidebar-streak', `${streak}d streak`);
+    setEl('sidebar-hours-label', `${hrs}h`);
+    setEl('mobile-streak', `${streak}d`);
+    setEl('mobile-hours-btn', `${hrs}h`);
+    setEl('mobile-hours-val', `${hrs} hrs`);
+    setEl('mobile-subtitle', `${is2027 ? '2027 Track' : '2028 Track'} · ${hrs}h/day · ${readiness}% ready`);
+
+    const sSlider = document.getElementById('sidebar-hours-slider');
+    if (sSlider) sSlider.value = state.profile.dailyHours;
+    const mSlider = document.getElementById('mobile-hours-slider');
+    if (mSlider) mSlider.value = state.profile.dailyHours;
+
+    // Desktop Nav
+    const dueCount = getDueProblems().length;
+    document.getElementById('desktop-nav').innerHTML = NAV_ITEMS.map(item => {
+      const active = state.activeTab === item.id;
+      const badge = item.id === 'practice' && dueCount > 0
+        ? `<span class="ml-auto px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--warning)] text-[var(--background)] tabular-nums">${dueCount}</span>`
+        : '';
+      return `<button data-nav="${item.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors text-left ${active ? 'nav-active' : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]'}">
+        <span class="text-sm leading-none">${item.icon}</span>
+        <span class="truncate">${item.label}</span>
+        ${badge}
+      </button>`;
+    }).join('');
+
+    // Mobile Nav
+    document.getElementById('mobile-nav').innerHTML = NAV_ITEMS.map(item => {
+      const active = state.activeTab === item.id;
+      const badge = item.id === 'practice' && dueCount > 0 ? ` (${dueCount})` : '';
+      return `<button data-nav="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors ${active ? 'tab-active' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${item.short}${badge}</button>`;
+    }).join('');
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.nav;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  // ==================== CHARTS (THEME-SYNCED CANVAS) ====================
+  function cssVar(name, fallback) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+
+  function drawRhythmChart() {
+    const canvas = document.getElementById('rhythm-chart');
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const size = 148;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const strat = buildAdaptiveStrategy();
+    const vals = [
+      { label: 'DSA', v: strat.split.dsa, color: cssVar('--chart-1', '#3b82f6') },
+      { label: 'Build', v: strat.split.build, color: cssVar('--chart-2', '#10b981') },
+      { label: 'Core CS', v: strat.split.core, color: cssVar('--chart-3', '#f59e0b') },
+      { label: 'Review', v: strat.split.rev, color: cssVar('--chart-4', '#ef4444') }
+    ].filter(x => x.v > 0);
+    const total = vals.reduce((a, x) => a + x.v, 0) || 1;
+
+    ctx.clearRect(0, 0, size, size);
+    const cx = size / 2, cy = size / 2, r = 56, lw = 16;
+    let angle = -Math.PI / 2;
+    vals.forEach(seg => {
+      const slice = (seg.v / total) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, angle, angle + slice - 0.04);
+      ctx.strokeStyle = seg.color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'butt';
+      ctx.stroke();
+      angle += slice;
+    });
+
+    ctx.fillStyle = cssVar('--foreground', '#e5e7eb');
+    ctx.font = 'bold 18px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${Number(state.profile.dailyHours).toFixed(1)}h`, cx, cy - 6);
+    ctx.fillStyle = cssVar('--muted-foreground', '#9ca3af');
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.fillText('today', cx, cy + 13);
+  }
+
+  function drawScoreTrendChart() {
+    const canvas = document.getElementById('score-trend-chart');
+    if (!canvas) return;
+    const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : 400;
+    const w = Math.max(260, Math.min(680, parentW - 4));
+    const h = 160;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const points = state.quizHistory.slice(-10).map(q => ({ label: q.title.slice(0, 8), v: q.weightedPct }));
+    const muted = cssVar('--muted-foreground', '#9ca3af');
+    const border = cssVar('--border', '#374151');
+    const primary = cssVar('--chart-1', cssVar('--primary', '#3b82f6'));
+    const fg = cssVar('--foreground', '#e5e7eb');
+
+    ctx.clearRect(0, 0, w, h);
+    const padL = 36, padR = 16, padT = 14, padB = 26;
+    const cw = w - padL - padR, ch = h - padT - padB;
+
+    // Grid lines
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.fillStyle = muted;
+    [0, 50, 100].forEach(pct => {
+      const y = padT + ch * (1 - pct / 100);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(w - padR, y);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${pct}%`, padL - 6, y);
+    });
+
+    if (!points.length) {
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'center';
+      ctx.fillText('Take any quiz above to plot your Smart Score trend', w / 2, h / 2);
+      return;
+    }
+
+    ctx.beginPath();
+    points.forEach((pt, idx) => {
+      const x = points.length === 1 ? padL + cw / 2 : padL + (idx / (points.length - 1)) * cw;
+      const y = padT + ch * (1 - pt.v / 100);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = primary;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    points.forEach((pt, idx) => {
+      const x = points.length === 1 ? padL + cw / 2 : padL + (idx / (points.length - 1)) * cw;
+      const y = padT + ch * (1 - pt.v / 100);
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = primary;
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.font = '12px system-ui, sans-serif';
+      if (idx === 0 || idx === points.length - 1 || points.length <= 6) {
+        ctx.fillText(`${pt.v}%`, x, Math.max(12, y - 12));
+      }
+    });
+  }
+
+  window.addEventListener('themechange', () => {
+    drawRhythmChart();
+    drawScoreTrendChart();
+  });
+
+  // ==================== VIEWS ====================
+
+  function renderToday() {
+    const strat = buildAdaptiveStrategy();
+    const todayKey = todayStr();
+    const log = state.dailyLogs[todayKey] || { blocksDone: {}, minutes: 0 };
+    const solvedCount = state.problems.filter(p => ['Solved w/ Hint', 'Understood', 'Mastered'].includes(p.status)).length;
+    const totalHours = (getTotalMinutesLogged() / 60).toFixed(1);
+    const avgScore = state.quizHistory.length
+      ? Math.round(state.quizHistory.reduce((a, q) => a + q.weightedPct, 0) / state.quizHistory.length)
+      : null;
+    const projDone = state.projects.filter(p => p.checked.every(Boolean)).length;
+    const doneBlocks = strat.blocks.filter(b => log.blocksDone && log.blocksDone[b.id]).length;
+
+    // 14-day mini activity strip
+    const heatDays = [];
+    for (let i = 13; i >= 0; i--) {
+      const k = todayStr(-i);
+      const l = state.dailyLogs[k];
+      const mins = l ? (l.minutes || 0) : 0;
+      const checked = l ? Object.values(l.blocksDone || {}).filter(Boolean).length : 0;
+      const level = mins >= 120 || checked >= 3 ? 3 : mins >= 45 || checked >= 2 ? 2 : mins >= 10 || checked >= 1 ? 1 : 0;
+      heatDays.push({ k, label: k.slice(5), mins, level });
+    }
+
+    return `
+      <div class="fade-in space-y-6">
+        <!-- Header & Quick Profile Controls -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Welcome back, ${escapeHtml(state.profile.name)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5">${escapeHtml(strat.pacingNote)} · ${strat.isReviewDay ? 'Review Day' : `Phase ${state.profile.currentPhase} focus`}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-edit-profile" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium transition-colors">Edit Profile</button>
+            <button id="btn-mode-toggle" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-medium transition-colors">
+              ${state.profile.learningMode === 'learning' ? 'Mode: Learning (No AI Code)' : 'Mode: Project (Verify AI)'}
+            </button>
+            <button data-goto="tests" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">
+              ${state.quizHistory.length ? 'Take Quiz' : 'Start Diagnostic'}
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">DSA Understood</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold tabular-nums">${solvedCount}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">/ 275 target</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">${strat.dueCount} due for review</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Hours Logged</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold tabular-nums">${totalHours}h</span>
+              <span class="text-xs text-[var(--muted-foreground)]">(${log.minutes || 0}m today)</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Best streak: ${state.streakBest}d</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Smart Test Avg</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold tabular-nums">${avgScore !== null ? `${avgScore}%` : '—'}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">${state.quizHistory.length} quizzes taken</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Projects Shipped</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold tabular-nums">${projDone}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">/ 3 portfolio</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Target: ${escapeHtml(state.profile.target)}</div>
+          </div>
+        </div>
+
+        <!-- Auto-Adapting Strategy & Today's Exercises -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div>
+                <div class="text-xs font-medium text-[var(--link)]">AUTO-ADAPTING STRATEGY</div>
+                <h2 class="text-lg font-semibold mt-0.5">${escapeHtml(strat.modeName)}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(strat.modeReason)}</p>
+              </div>
+              <span class="text-xs font-semibold tabular-nums px-2.5 py-1 rounded-md bg-[var(--secondary)] shrink-0 self-start">${doneBlocks}/${strat.blocks.length} done</span>
+            </div>
+
+            <!-- Inline Quick Hour Presets -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">Time available today:</span>
+              ${[0.5, 1, 2, 3, 4, 6].map(h => `
+                <button data-set-hours="${h}" class="px-2.5 py-1 rounded-md border border-[var(--border)] tabular-nums transition-colors ${Number(state.profile.dailyHours) === h ? 'chip-active font-semibold' : 'bg-[var(--background)] hover:bg-[var(--secondary)]'}">${h}h</button>
+              `).join('')}
+            </div>
+
+            <!-- Daily Exercise Blocks -->
+            <div class="space-y-2.5">
+              ${strat.blocks.map(b => {
+                const done = !!(log.blocksDone && log.blocksDone[b.id]);
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-lg border transition-colors cursor-pointer ${done ? 'border-[var(--success)]/50 bg-[var(--secondary)]/50' : 'border-[var(--card-border)] hover:bg-[var(--secondary)]/40'}">
+                    <input type="checkbox" data-block-check="${b.id}" data-block-mins="${b.mins}" ${done ? 'checked' : ''} class="mt-1 w-4 h-4 rounded accent-[var(--primary)] shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-medium ${done ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(b.title)}</span>
+                        <span class="text-xs font-semibold tabular-nums px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] shrink-0">${b.mins} min</span>
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(b.cat)} · ${escapeHtml(b.detail)}</div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Right Column: Rhythm Chart + Focus Timer -->
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col items-center">
+              <div class="w-full flex items-center justify-between mb-2">
+                <h3 class="text-sm font-semibold">Today's Time Split</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Target 40/30/20/10</span>
+              </div>
+              <canvas id="rhythm-chart" class="my-1"></canvas>
+              <div class="w-full grid grid-cols-2 gap-x-3 gap-y-1.5 mt-3 text-xs">
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">● DSA</span><span class="tabular-nums font-medium">${strat.split.dsa}m</span></div>
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">● Build</span><span class="tabular-nums font-medium">${strat.split.build}m</span></div>
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">● Core CS</span><span class="tabular-nums font-medium">${strat.split.core}m</span></div>
+                <div class="flex items-center justify-between"><span class="text-[var(--muted-foreground)]">● Review</span><span class="tabular-nums font-medium">${strat.split.rev}m</span></div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Deep Work Timer</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(state.timer.label)}</span>
+              </div>
+              <div id="timer-display" class="text-4xl font-bold tabular-nums text-center py-2 tracking-tight">${formatTime(state.timer.secondsLeft)}</div>
+              <div class="flex gap-2">
+                <button id="timer-toggle-btn" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">${state.timer.running ? 'Pause' : 'Start'}</button>
+                <button id="timer-reset-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium">Reset</button>
+                <button id="timer-log15-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium">+15m</button>
+              </div>
+              <div class="flex gap-1.5 justify-center text-xs">
+                ${[20, 25, 45, 60].map(m => `<button data-timer-preset="${m}" class="px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--secondary)] tabular-nums">${m}m</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Consistency + Weak Areas + Market Context -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">14-Day Consistency</h3>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${getStreak()}d streak</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">
+              ${heatDays.map(d => {
+                const bg = d.level === 3 ? 'bg-[var(--success)]' : d.level === 2 ? 'bg-[var(--primary)]/80' : d.level === 1 ? 'bg-[var(--primary)]/35' : 'bg-[var(--secondary)]';
+                return `<div title="${d.k}: ${d.mins} min" class="aspect-square rounded-md ${bg} flex items-center justify-center text-xs tabular-nums ${d.level >= 2 ? 'text-[var(--primary-foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">${d.label.slice(3)}</div>`;
+              }).join('')}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Even a 0.5h micro-day keeps momentum compounding.</p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Weak Areas Radar</h3>
+              <button data-goto="tests" class="text-xs text-[var(--link)] hover:underline">Run Quiz</button>
+            </div>
+            ${strat.weak.length ? `
+              <div class="space-y-2">
+                ${Object.entries(state.weakTopics).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([topic, count]) => `
+                  <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-[var(--secondary)]/60">
+                    <span class="font-medium">${escapeHtml(topic)}</span>
+                    <span class="tabular-nums text-[var(--warning)] font-semibold">${count} flag${count>1?'s':''}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-[var(--muted-foreground)] py-3">No weak areas flagged yet! Take the <strong>Starter Diagnostic</strong> in Smart Test Scorer so the strategy engine can auto-personalize your drills.</p>`}
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">India Market Reality (Dec 2026)</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Re-check 6m</span>
+            </div>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">Tiered Pay:</strong> TCS Ninja ~3.4L, Digital ~7L, Prime ~9–11.5L; Infosys SE ~3.6–4.5L, top AI tracks up to ~21L.</li>
+              <li><strong class="text-[var(--foreground)]">GCCs:</strong> Focus on AI, data, cloud & security (~15–20% fresher hiring share).</li>
+              <li><strong class="text-[var(--foreground)]">AI Literacy:</strong> Judges check how well you verify, test & debug AI output — DSA is still widely tested.</li>
+              <li><strong class="text-[var(--foreground)]">Rule:</strong> No reliable 2028 forecast exists. Bet on durable fundamentals over tool fashion.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderRoadmap() {
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const twoWeek = generateTwoWeekPlan();
+    const relevant = getTopicsForTrack();
+    const doneCount = relevant.filter(t => state.completedTopics[t.id]).length;
+    const pct = relevant.length ? Math.round((doneCount / relevant.length) * 100) : 0;
+
+    return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Roadmap & Tech Stack</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5">
+              ${is2027 ? '2027 Compressed 6-Month Track (breadth trimmed, core kept)' : '2028 Default 18-Month Deep Track (from Jan 2027)'} · ${doneCount}/${relevant.length} track items done (${pct}%)
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button data-set-grad="2027" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium ${is2027 ? 'chip-active font-semibold' : 'bg-[var(--card)]'}">2027 (6 mo)</button>
+            <button data-set-grad="2028" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium ${!is2027 ? 'chip-active font-semibold' : 'bg-[var(--card)]'}">2028 (18 mo)</button>
+          </div>
+        </div>
+
+        <!-- Phases -->
+        <div class="space-y-4">
+          ${ROADMAP_PHASES.map(ph => {
+            const pTopics = ph.topics;
+            const pDone = pTopics.filter(t => state.completedTopics[t.id]).length;
+            const isCurrent = Number(state.profile.currentPhase) === ph.num;
+            return `
+              <div class="p-5 rounded-xl bg-[var(--card)] border ${isCurrent ? 'border-[var(--primary)]' : 'border-[var(--border)]'} space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--secondary)]">Phase ${ph.num}</span>
+                      <h2 class="text-base font-semibold">${escapeHtml(ph.title)}</h2>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">${is2027 ? ph.timeline6 : ph.timeline18} · Exit Test: <span class="text-[var(--foreground)]">${escapeHtml(ph.exitTest)}</span></div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs tabular-nums font-semibold">${pDone}/${pTopics.length}</span>
+                    <button data-set-phase="${ph.num}" class="px-2.5 py-1 rounded-md text-xs border border-[var(--border)] ${isCurrent ? 'chip-active font-semibold' : 'hover:bg-[var(--secondary)]'}">${isCurrent ? 'Active' : 'Focus'}</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  ${pTopics.map(t => {
+                    const checked = !!state.completedTopics[t.id];
+                    const dimmed = is2027 && !t.essential2027;
+                    return `
+                      <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--card-border)] cursor-pointer hover:bg-[var(--secondary)]/40 ${dimmed ? 'opacity-60' : ''}">
+                        <input type="checkbox" data-topic-check="${t.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <div class="text-xs sm:text-sm ${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(t.title)}</div>
+                          <div class="flex flex-wrap gap-1.5 mt-1 text-xs text-[var(--muted-foreground)]">
+                            <span>${escapeHtml(t.tag)}</span>
+                            ${dimmed ? '<span class="px-1.5 rounded bg-[var(--secondary)]">Trim in 2027</span>' : ''}
+                          </div>
+                        </div>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Projects Portfolio Tracker -->
+        <div class="space-y-3">
+          <h2 class="text-lg font-semibold">Portfolio Projects (Target: 2–3 Deployed with README, Tests & Diagram)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${state.projects.map((p, pi) => {
+              const cDone = p.checked.filter(Boolean).length;
+              return `
+                <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col gap-3">
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                      <span>${escapeHtml(p.phase)}</span>
+                      <span class="tabular-nums font-semibold">${cDone}/${p.checked.length}</span>
+                    </div>
+                    <h3 class="font-semibold text-sm mt-1">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.stack)}</p>
+                  </div>
+                  <div class="space-y-1.5 flex-1">
+                    ${p.criteria.map((cr, ci) => `
+                      <label class="flex items-start gap-2 text-xs cursor-pointer">
+                        <input type="checkbox" data-proj-idx="${pi}" data-crit-idx="${ci}" ${p.checked[ci] ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)]" />
+                        <span class="${p.checked[ci] ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(cr)}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Tech Stack Priority Matrix -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--success)]">MUST HAVE</div>
+            ${TECH_STACK.must.map(s => `<div><div class="text-sm font-medium">${escapeHtml(s.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.role)}</div></div>`).join('')}
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--link)]">SHOULD HAVE</div>
+            ${TECH_STACK.should.map(s => `<div><div class="text-sm font-medium">${escapeHtml(s.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.role)}</div></div>`).join('')}
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">SKIP UNTIL LATER</div>
+            ${TECH_STACK.skip.map(s => `<div><div class="text-sm font-medium">${escapeHtml(s.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.role)}</div></div>`).join('')}
+          </div>
+        </div>
+
+        <!-- Auto-Generated 2-Week Starter Plan -->
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-base font-semibold">Auto-Generated 2-Week Action Plan (${escapeHtml(twoWeek.focus)})</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Scaled automatically to <strong>${Number(state.profile.dailyHours).toFixed(1)}h/day</strong> for ${state.profile.gradYear} batch.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><strong>Week 1 Goal:</strong> ${escapeHtml(twoWeek.week1Goal)}</div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><strong>Week 2 Goal:</strong> ${escapeHtml(twoWeek.week2Goal)}</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${twoWeek.days.map(d => `
+              <div class="p-2.5 rounded-lg border border-[var(--card-border)] text-xs flex gap-3 items-start ${d.isRev ? 'bg-[var(--secondary)]/50' : ''}">
+                <span class="font-semibold tabular-nums shrink-0 w-12">Day ${d.day}</span>
+                <span class="text-[var(--muted-foreground)] flex-1"><strong class="text-[var(--foreground)]">${d.mins}m:</strong> ${escapeHtml(d.task)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPractice() {
+    const due = getDueProblems();
+    const patterns = ['All', ...Array.from(new Set(state.problems.map(p => p.pattern)))];
+    const filtered = state.problems.filter(p => {
+      if (activePracticeFilter.onlyDue && !(p.nextDue && p.nextDue <= todayStr() && p.status !== 'Mastered')) return false;
+      if (activePracticeFilter.pattern !== 'All' && p.pattern !== activePracticeFilter.pattern) return false;
+      if (activePracticeFilter.status !== 'All' && p.status !== activePracticeFilter.status) return false;
+      if (activePracticeFilter.q) {
+        const q = activePracticeFilter.q.toLowerCase();
+        if (!p.title.toLowerCase().includes(q) && !p.pattern.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+
+    const stageLabels = ['New', 'Day 1', 'Day 3', 'Day 7', 'Day 21', 'Mastered'];
+
+    return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">DSA & Spaced Revision</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Understand, don't memorize. Auto-schedules re-solves at <strong>1 → 3 → 7 → 21 days</strong>. Target: 250–300 problems.</p>
+          </div>
+          <button id="btn-add-problem" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0 self-start sm:self-auto">+ Log New Problem</button>
+        </div>
+
+        <!-- Due Queue Banner -->
+        <div class="p-4 rounded-xl bg-[var(--card)] border ${due.length ? 'border-[var(--warning)]' : 'border-[var(--border)]'} flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold">${due.length ? `🔁 ${due.length} problem${due.length>1?'s':''} due for Spaced Revision today` : '✅ Spaced Revision queue is clear for today!'}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Re-solve cold first. Click "Pass" to push to next interval (1→3→7→21d), or "Struggled" to reset to tomorrow.</div>
+          </div>
+          ${due.length ? `<button id="btn-toggle-due" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] ${activePracticeFilter.onlyDue ? 'chip-active' : 'bg-[var(--secondary)]'}">${activePracticeFilter.onlyDue ? 'Show All Problems' : 'Filter Due Only'}</button>` : ''}
+        </div>
+
+        <!-- Learning Methods Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${DEFAULT_METHODS.map(m => `
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="text-xs font-semibold">${escapeHtml(m.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(m.desc)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="practice-search" type="text" placeholder="Search problem or pattern..." value="${escapeHtml(activePracticeFilter.q)}" class="flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
+          <select id="practice-pattern" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+            ${patterns.map(pt => `<option value="${escapeHtml(pt)}" ${activePracticeFilter.pattern === pt ? 'selected' : ''}>${escapeHtml(pt)}</option>`).join('')}
+          </select>
+          <select id="practice-status" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+            ${['All', 'New', 'Attempted', 'Solved w/ Hint', 'Understood', 'Mastered'].map(st => `<option value="${st}" ${activePracticeFilter.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+        </div>
+
+        <!-- Problem Cards -->
+        <div class="space-y-3">
+          ${filtered.map(p => {
+            const isDue = p.nextDue && p.nextDue <= todayStr() && p.status !== 'Mastered';
+            const shownHints = expandedHints[p.id] || 0;
+            const hints = p.hints || [];
+            return `
+              <div class="p-4 rounded-xl bg-[var(--card)] border ${isDue ? 'border-[var(--warning)]' : 'border-[var(--border)]'} space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-semibold text-sm">${escapeHtml(p.title)}</span>
+                      <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)]">${escapeHtml(p.pattern)}</span>
+                      <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(p.difficulty)} · ${escapeHtml(p.lang)}</span>
+                      ${isDue ? '<span class="text-xs font-semibold text-[var(--warning)]">DUE TODAY</span>' : ''}
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-1">
+                      Complexity: <span class="font-mono text-[var(--foreground)]">${escapeHtml(p.complexity || '—')}</span> · Edge cases: ${escapeHtml(p.edgeCases || 'List 3 before marking solved')}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <span class="text-xs px-2 py-1 rounded bg-[var(--secondary)] tabular-nums">${stageLabels[p.stage || 0] || 'Day 21'}</span>
+                    <button data-prob-pass="${p.id}" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">Pass →</button>
+                    <button data-prob-fail="${p.id}" class="px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--secondary)] text-xs">Struggled</button>
+                    <button data-prob-edit="${p.id}" class="px-2 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--secondary)] text-xs">Edit</button>
+                  </div>
+                </div>
+
+                ${hints.length ? `
+                  <div class="pt-2 border-t border-[var(--card-border)] space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button data-hint-next="${p.id}" class="text-xs text-[var(--link)] hover:underline font-medium">
+                        ${shownHints < hints.length ? `Unlock Hint ${shownHints + 1}/${hints.length} (try approach first!)` : 'All hints shown'}
+                      </button>
+                      ${shownHints > 0 ? `<button data-hint-hide="${p.id}" class="text-xs text-[var(--muted-foreground)] hover:underline">Hide hints</button>` : ''}
+                      ${p.nextDue ? `<span class="ml-auto text-xs text-[var(--muted-foreground)] tabular-nums">Next review: ${p.nextDue}</span>` : ''}
+                    </div>
+                    ${hints.slice(0, shownHints).map((h, hi) => `
+                      <div class="text-xs p-2.5 rounded-lg bg-[var(--secondary)]/60"><strong>Hint ${hi + 1}:</strong> ${escapeHtml(h)}</div>
+                    `).join('')}
+                  </div>
+                ` : (p.nextDue ? `<div class="text-xs text-[var(--muted-foreground)] tabular-nums pt-1 border-t border-[var(--card-border)]">Next review: ${p.nextDue}</div>` : '')}
+              </div>
+            `;
+          }).join('')}
+          ${!filtered.length ? `<div class="p-8 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">No problems match these filters. Try logging your own problem!</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTests() {
+    if (activeQuiz) {
+      return renderActiveQuiz();
+    }
+
+    return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Smart Test Scorer</h1>
+            <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Measures <strong>Accuracy + Confidence Calibration + Speed</strong>. Wrong or overconfident answers auto-feed your Weak Areas Radar.</p>
+          </div>
+          <button id="btn-log-ext-test" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold shrink-0 self-start sm:self-auto">+ Log External Test</button>
+        </div>
+
+        <!-- Quiz Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${QUIZZES.map(qz => {
+            const hist = state.quizHistory.filter(h => h.quizId === qz.id);
+            const best = hist.length ? Math.max(...hist.map(h => h.weightedPct)) : null;
+            return `
+              <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                    <span>${escapeHtml(qz.topic)}</span>
+                    <span class="tabular-nums">${qz.questions.length} Qs · ${Math.round(qz.targetSec/60)}m target</span>
+                  </div>
+                  <h2 class="text-base font-semibold mt-1">${escapeHtml(qz.title)}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1.5">${escapeHtml(qz.desc)}</p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-[var(--card-border)]">
+                  <span class="text-xs tabular-nums ${best !== null ? 'font-semibold' : 'text-[var(--muted-foreground)]'}">${best !== null ? `Best: ${best}%` : 'Not taken'}</span>
+                  <button data-start-quiz="${qz.id}" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">${hist.length ? 'Retake' : 'Start Test'}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Trend Chart -->
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Weighted Mastery Score Trend</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Last 10 attempts</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <canvas id="score-trend-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- History & External Tests -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">Recent Quiz Results</h3>
+            ${state.quizHistory.length ? `
+              <div class="space-y-2">
+                ${state.quizHistory.slice(-6).reverse().map(q => `
+                  <div class="p-3 rounded-lg bg-[var(--secondary)]/50 text-xs flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-medium truncate">${escapeHtml(q.title)}</div>
+                      <div class="text-[var(--muted-foreground)] mt-0.5 tabular-nums">${q.date} · Raw ${q.scorePct}% · ${q.timeSec}s${q.overconfident ? ` · ⚠️ ${q.overconfident} overconfident` : ''}</div>
+                    </div>
+                    <span class="text-sm font-bold tabular-nums shrink-0">${q.weightedPct}%</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-[var(--muted-foreground)]">No attempts yet. Start with the <strong>Starter Diagnostic (5 Qs)</strong>!</p>`}
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold">External Mock / Contest Scores</h3>
+            ${state.externalTests.length ? `
+              <div class="space-y-2">
+                ${state.externalTests.slice(-6).reverse().map(t => `
+                  <div class="p-3 rounded-lg bg-[var(--secondary)]/50 text-xs flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-medium truncate">${escapeHtml(t.name)}</div>
+                      <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t.topic)} · ${t.date} · ${t.minutes}m${t.note ? ` · ${escapeHtml(t.note)}` : ''}</div>
+                    </div>
+                    <span class="text-sm font-bold tabular-nums shrink-0">${t.score}/${t.maxScore}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-[var(--muted-foreground)]">Log LeetCode contests, HackerRank, TCS/Infosys mocks, or college tests here to track overall trajectory.</p>`}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderActiveQuiz() {
+    const qz = activeQuiz.quiz;
+    if (activeQuiz.finished) {
+      const r = activeQuiz.result;
+      return `
+        <div class="fade-in max-w-3xl mx-auto space-y-5">
+          <div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+              <div>
+                <div class="text-xs font-medium text-[var(--link)]">SMART TEST REPORT</div>
+                <h1 class="text-xl font-bold mt-0.5">${escapeHtml(qz.title)}</h1>
+              </div>
+              <div class="text-right">
+                <div class="text-3xl font-bold tabular-nums">${r.weightedPct}%</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Smart Score</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><div class="text-[var(--muted-foreground)]">Raw Accuracy</div><div class="text-base font-bold tabular-nums mt-0.5">${r.scorePct}%</div></div>
+              <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><div class="text-[var(--muted-foreground)]">Time Taken</div><div class="text-base font-bold tabular-nums mt-0.5">${r.timeSec}s</div></div>
+              <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><div class="text-[var(--muted-foreground)]">Overconfident</div><div class="text-base font-bold tabular-nums mt-0.5 ${r.overconfident?'text-[var(--error)]':''}">${r.overconfident}</div></div>
+              <div class="p-3 rounded-lg bg-[var(--secondary)]/60"><div class="text-[var(--muted-foreground)]">Lucky Guesses</div><div class="text-base font-bold tabular-nums mt-0.5 ${r.lucky?'text-[var(--warning)]':''}">${r.lucky}</div></div>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)]">
+              ${r.overconfident > 0 ? `<strong>Watch out:</strong> You missed ${r.overconfident} question(s) you marked "Rock Solid". Those topics were auto-flagged in your Weak Areas Radar so your daily plan patches them first.` : r.scorePct >= 80 ? 'Strong command! Keep these sharp via spaced revision and move to timed harder problems.' : 'Good diagnostic signal. Review every explanation below and re-run after patching weak spots.'}
+            </p>
+
+            <div class="space-y-3 pt-2">
+              ${qz.questions.map((q, idx) => {
+                const pick = activeQuiz.answers[idx];
+                const conf = activeQuiz.confidence[idx] || 'sure';
+                const ok = pick === q.answer;
+                return `
+                  <div class="p-3.5 rounded-lg border ${ok ? 'border-[var(--success)]/50' : 'border-[var(--error)]/50'} text-xs space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold">Q${idx+1} · ${escapeHtml(q.topic)} · ${ok ? '✅ Correct' : '❌ Missed'}</span>
+                      <span class="text-[var(--muted-foreground)]">Confidence: ${conf}</span>
+                    </div>
+                    <pre class="whitespace-pre-wrap font-sans text-xs text-[var(--foreground)]">${escapeHtml(q.prompt)}</pre>
+                    <div class="text-[var(--muted-foreground)]">Correct: <strong class="text-[var(--foreground)]">${escapeHtml(q.options[q.answer])}</strong>${!ok && pick !== undefined ? ` · You picked: ${escapeHtml(q.options[pick])}` : ''}</div>
+                    <div class="p-2 rounded bg-[var(--secondary)]/50 text-[var(--muted-foreground)]">${escapeHtml(q.explain)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button id="btn-quiz-exit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Back to Tests</button>
+              <button data-goto="today" class="px-4 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)]">View Updated Strategy</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const idx = activeQuiz.index;
+    const q = qz.questions[idx];
+    const picked = activeQuiz.answers[idx];
+    const conf = activeQuiz.confidence[idx] || 'sure';
+    const pct = Math.round(((idx + 1) / qz.questions.length) * 100);
+
+    return `
+      <div class="fade-in max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <button id="btn-quiz-exit" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Cancel quiz</button>
+          <span class="tabular-nums font-medium">${idx + 1} / ${qz.questions.length} · ${escapeHtml(q.topic)}</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div class="h-full bg-[var(--primary)] transition-all" style="width:${pct}%"></div>
+        </div>
+        <div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-5">
+          <pre class="whitespace-pre-wrap font-sans text-sm sm:text-base font-medium leading-relaxed">${escapeHtml(q.prompt)}</pre>
+          <div class="space-y-2">
+            ${q.options.map((opt, oi) => `
+              <button data-quiz-pick="${oi}" class="w-full text-left p-3 rounded-lg border text-sm transition-colors ${picked === oi ? 'border-[var(--primary)] bg-[var(--secondary)] font-medium' : 'border-[var(--card-border)] hover:bg-[var(--secondary)]/50'}">
+                <span class="text-xs text-[var(--muted-foreground)] mr-2">${String.fromCharCode(65+oi)}.</span>${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)] mr-1">Confidence:</span>
+              ${[['guess','Guess'],['sure','Sure'],['solid','Rock Solid']].map(([val, lbl]) => `
+                <button data-quiz-conf="${val}" class="px-2.5 py-1 rounded-md border border-[var(--border)] ${conf === val ? 'chip-active font-semibold' : 'hover:bg-[var(--secondary)]'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <button id="btn-quiz-next" ${picked === undefined ? 'disabled' : ''} class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold disabled:opacity-40">
+              ${idx + 1 === qz.questions.length ? 'Finish & Score' : 'Next →'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderKnowledge() {
+    const cats = ['All', ...Array.from(new Set(RESOURCES.map(r => r.cat)))];
+    const phases = ['All', 'Phase 0', 'Phase 1', 'Phase 2', 'Phase 3', 'Phase 4'];
+    const filtered = RESOURCES.filter(r => {
+      if (activeResourceFilter.cat !== 'All' && r.cat !== activeResourceFilter.cat) return false;
+      if (activeResourceFilter.phase !== 'All' && !r.phase.includes(activeResourceFilter.phase.slice(-1))) return false;
+      if (activeResourceFilter.q) {
+        const q = activeResourceFilter.q.toLowerCase();
+        if (!r.title.toLowerCase().includes(q) && !r.note.toLowerCase().includes(q) && !r.cat.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+
+    return `
+      <div class="fade-in space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Knowledge Bank & Verified Sources</h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Every suggested link verified free & active as of December 2026, paired with offline rapid-reference cheat sheets.</p>
+        </div>
+
+        <!-- Cheat Sheets Accordion -->
+        <div class="space-y-2.5">
+          <h2 class="text-sm font-semibold">Offline Quick-Reference Cheat Sheets</h2>
+          <div class="space-y-2">
+            ${CHEATSHEETS.map((c, i) => `
+              <details ${i === 0 ? 'open' : ''} class="group rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 text-sm font-semibold hover:bg-[var(--secondary)]/40 list-none">
+                  <div>
+                    <div>${escapeHtml(c.title)}</div>
+                    <div class="text-xs font-normal text-[var(--muted-foreground)]">${escapeHtml(c.subtitle)}</div>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)] shrink-0">Toggle</span>
+                </summary>
+                <div class="px-4 pb-4 pt-2 border-t border-[var(--card-border)]">
+                  <pre class="text-xs leading-relaxed whitespace-pre-wrap overflow-x-auto text-[var(--code-foreground)] bg-[var(--background)] p-3 rounded-lg border border-[var(--card-border)]">${escapeHtml(c.body.trim())}</pre>
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-semibold">Verified Free Courses, Books & Practice Sheets (${filtered.length}/${RESOURCES.length})</h2>
+          <div class="flex flex-wrap gap-2">
+            <input id="res-search" type="text" placeholder="Search courses, books, SQL, Java..." value="${escapeHtml(activeResourceFilter.q)}" class="flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs focus:outline-none focus:ring-1 focus:ring-[var(--primary)]" />
+            <select id="res-cat" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+              ${cats.map(c => `<option value="${escapeHtml(c)}" ${activeResourceFilter.cat === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+            </select>
+            <select id="res-phase" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+              ${phases.map(p => `<option value="${p}" ${activeResourceFilter.phase === p ? 'selected' : ''}>${p}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${filtered.map(r => {
+            const done = !!state.resourceDone[r.id];
+            return `
+              <div class="p-4 rounded-xl bg-[var(--card)] border ${done ? 'border-[var(--success)]/50' : 'border-[var(--border)]'} flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm text-[var(--link)] hover:underline">${escapeHtml(r.title)} ↗</a>
+                    <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] shrink-0">${escapeHtml(r.cost)}</span>
+                  </div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1.5">${escapeHtml(r.note)}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(r.cat)} · ${escapeHtml(r.phase)}</span>
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" data-res-done="${r.id}" ${done ? 'checked' : ''} class="accent-[var(--primary)]" />
+                    <span>${done ? 'Completed' : 'Mark done'}</span>
+                  </label>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function buildMentorMarkdown() {
+    const is2027 = Number(state.profile.gradYear) === 2027;
+    const relevant = getTopicsForTrack();
+    const doneTopics = relevant.filter(t => state.completedTopics[t.id]).map(t => t.title);
+    const nextTopic = ROADMAP_PHASES.flatMap(p => p.topics).find(t => !state.completedTopics[t.id] && (!is2027 || t.essential2027));
+    const solved = state.problems.filter(p => ['Solved w/ Hint', 'Understood', 'Mastered'].includes(p.status));
+    const due = getDueProblems();
+    const weak = getTopWeakTopics(5).map(([t, c]) => `${t} (${c})`).join(', ') || 'None flagged yet';
+    const avgScore = state.quizHistory.length
+      ? Math.round(state.quizHistory.reduce((a, q) => a + q.weightedPct, 0) / state.quizHistory.length) + '%'
+      : 'Not tested yet';
+
+    return `# CS Fresher Progress Log — ${todayStr()}
+## About Me
+- Location: India
+- Graduation Year: ${state.profile.gradYear} (${is2027 ? '6-month compressed track' : '18-month full track'})
+- Study Time: ${state.profile.dailyHours} hrs/day, ${state.profile.daysPerWeek} days/week
+- Target: ${state.profile.target}
+- Current Phase: Phase ${state.profile.currentPhase} (${ROADMAP_PHASES[state.profile.currentPhase]?.title || ''})
+- Laptop / OS: ${state.profile.os}
+
+## Stats Snapshot
+- Readiness Score: ${getReadinessScore()}%
+- Streak: ${getStreak()} days | Total Hours Logged: ${(getTotalMinutesLogged()/60).toFixed(1)}h
+- Topics Done (${doneTopics.length}/${relevant.length}): ${doneTopics.slice(0, 8).join('; ')}${doneTopics.length > 8 ? ` (+${doneTopics.length - 8} more)` : ''}
+- DSA Problems Logged as Solved/Understood: ${solved.length} (${due.length} due for spaced revision today)
+- Smart Test Scorer Avg: ${avgScore}
+- Weak Areas: ${weak}
+- Recommended Next Step: ${nextTopic ? nextTopic.title : 'Complete mock interviews & apply'}
+
+## Explain-Back / Session Notes
+${state.notes ? state.notes.trim() : '(none yet)'}
+
+---
+Please pick up from here as my mentor. Follow our rules: one concept at a time, no full solutions before my approach, ask me for Big-O & edge cases, and keep me honest.`;
+  }
+
+  function renderMentor() {
+    const md = buildMentorMarkdown();
+    return `
+      <div class="fade-in space-y-6">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Mentor Sync & Progress Log</h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Directly supports rule #8 of your mentor prompt: paste this live snapshot into any AI mentor chat to keep seamless long-term memory.</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Live Progress Log Snapshot (Markdown)</h2>
+            <div class="flex gap-2">
+              <button id="btn-copy-md" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">Copy for AI Mentor</button>
+              <button id="btn-download-md" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)]">Download .md</button>
+            </div>
+          </div>
+          <pre id="mentor-md-preview" class="text-xs leading-relaxed whitespace-pre-wrap p-4 rounded-lg bg-[var(--background)] border border-[var(--card-border)] max-h-80 overflow-y-auto scroll-thin">${escapeHtml(md)}</pre>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Feynman Explain-Back Scratchpad</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Auto-saved locally</span>
+          </div>
+          <textarea id="mentor-notes" rows="6" placeholder="Close your tabs and explain today's concept in plain English here. If you stumble, that's the exact gap to patch..." class="w-full p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm focus:outline-none focus:ring-1 focus:ring-[var(--primary)]">${escapeHtml(state.notes)}</textarea>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h2 class="text-sm font-semibold">Data Backup & Portability</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">All progress saves automatically in this browser's local storage. Export a JSON backup anytime to move between devices.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-export-json" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium">Export JSON Backup</button>
+            <label class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-medium cursor-pointer">
+              Import JSON Backup
+              <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="btn-reset-all" class="px-3.5 py-2 rounded-lg border border-[var(--error)]/50 text-[var(--error)] hover:bg-[var(--secondary)] text-xs font-medium ml-auto">Reset All Data</button>
+          </div>
+          <div id="reset-confirm-box" class="hidden p-3 rounded-lg bg-[var(--secondary)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>Are you sure? This wipes all local progress, scores, and notes.</span>
+            <div class="flex gap-2">
+              <button id="btn-reset-cancel" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Cancel</button>
+              <button id="btn-reset-confirm" class="px-2.5 py-1 rounded bg-[var(--error)] text-white font-semibold">Yes, Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== MODALS ====================
+
+  function showProfileModal() {
+    openModal(`
+      <div class="space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
+          <h2 class="text-base font-semibold">About Me (Mentor Profile)</h2>
+          <button onclick="document.getElementById('modal-root').click()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Close</button>
+        </div>
+        <form id="profile-form" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Name / Handle</label>
+            <input name="name" value="${escapeHtml(state.profile.name)}" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Graduation Year</label>
+              <select name="gradYear" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                <option value="2027" ${Number(state.profile.gradYear)===2027?'selected':''}>2027 (6-mo fast)</option>
+                <option value="2028" ${Number(state.profile.gradYear)===2028?'selected':''}>2028 (18-mo full)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Target Role Tier</label>
+              <select name="target" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                ${['Product Company', 'GCC', 'Service Higher Tier', 'Startup'].map(t => `<option ${state.profile.target===t?'selected':''}>${t}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Hours / Day</label>
+              <input name="dailyHours" type="number" step="0.5" min="0.5" max="8" value="${state.profile.dailyHours}" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Days / Week</label>
+              <input name="daysPerWeek" type="number" min="1" max="7" value="${state.profile.daysPerWeek}" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Review Day</label>
+              <select name="reviewDay" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<option value="${i}" ${Number(state.profile.reviewDay)===i?'selected':''}>${d}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Laptop & OS</label>
+            <input name="os" value="${escapeHtml(state.profile.os)}" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-modal-btn" class="px-3.5 py-2 rounded-lg border border-[var(--border)]">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Save & Re-Adapt</button>
+          </div>
+        </form>
+      </div>
+    `);
+    document.getElementById('cancel-modal-btn').onclick = closeModal;
+    document.getElementById('profile-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.profile.name = fd.get('name').trim() || 'Future SDE';
+      state.profile.gradYear = Number(fd.get('gradYear'));
+      state.profile.target = fd.get('target');
+      state.profile.dailyHours = Math.max(0.5, Math.min(8, Number(fd.get('dailyHours')) || 3));
+      state.profile.daysPerWeek = Math.max(1, Math.min(7, Number(fd.get('daysPerWeek')) || 6));
+      state.profile.reviewDay = Number(fd.get('reviewDay'));
+      state.profile.os = fd.get('os').trim();
+      saveState();
+      closeModal();
+      toast('Profile saved! Daily strategy re-adapted.', 'success');
+      render();
+    };
+  }
+
+  function showProblemModal(existingId = null) {
+    const existing = existingId ? state.problems.find(p => p.id === existingId) : null;
+    openModal(`
+      <div class="space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-[var(--card-border)]">
+          <h2 class="text-base font-semibold">${existing ? 'Edit Problem Log' : 'Log New Problem'}</h2>
+        </div>
+        <form id="prob-form" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Problem Title</label>
+            <input name="title" required value="${escapeHtml(existing?.title || '')}" placeholder="e.g. Merge Intervals" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Pattern</label>
+              <input name="pattern" required value="${escapeHtml(existing?.pattern || 'Arrays & Hashing')}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Difficulty</label>
+              <select name="difficulty" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                ${['Easy','Medium','Hard'].map(d => `<option ${existing?.difficulty===d?'selected':''}>${d}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Language</label>
+              <select name="lang" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                ${['Java','Python','SQL'].map(l => `<option ${existing?.lang===l?'selected':''}>${l}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Time & Space Complexity</label>
+            <input name="complexity" value="${escapeHtml(existing?.complexity || '')}" placeholder="e.g. O(n log n) T / O(n) S" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Edge Cases Checked</label>
+            <input name="edgeCases" value="${escapeHtml(existing?.edgeCases || '')}" placeholder="e.g. Empty, single element, duplicates" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Status</label>
+            <select name="status" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+              ${['New','Attempted','Solved w/ Hint','Understood','Mastered'].map(s => `<option ${existing?.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-prob-btn" class="px-3.5 py-2 rounded-lg border border-[var(--border)]">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Save</button>
+          </div>
+        </form>
+      </div>
+    `);
+    document.getElementById('cancel-prob-btn').onclick = closeModal;
+    document.getElementById('prob-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (existing) {
+        existing.title = fd.get('title').trim();
+        existing.pattern = fd.get('pattern').trim();
+        existing.difficulty = fd.get('difficulty');
+        existing.lang = fd.get('lang');
+        existing.complexity = fd.get('complexity').trim();
+        existing.edgeCases = fd.get('edgeCases').trim();
+        existing.status = fd.get('status');
+        if (existing.status !== 'New' && !existing.nextDue) { existing.stage = 1; existing.nextDue = addDaysStr(1); }
+      } else {
+        const status = fd.get('status');
+        state.problems.unshift({
+          id: 'p-' + Date.now(),
+          title: fd.get('title').trim(),
+          pattern: fd.get('pattern').trim(),
+          difficulty: fd.get('difficulty'),
+          lang: fd.get('lang'),
+          complexity: fd.get('complexity').trim(),
+          edgeCases: fd.get('edgeCases').trim(),
+          status,
+          stage: status === 'Mastered' ? 5 : status === 'New' ? 0 : 1,
+          nextDue: status === 'New' || status === 'Mastered' ? null : addDaysStr(1),
+          hints: []
+        });
+      }
+      saveState();
+      closeModal();
+      toast(existing ? 'Problem updated.' : 'Problem added & scheduled for spaced review!', 'success');
+      render();
+    };
+  }
+
+  function showExternalTestModal() {
+    openModal(`
+      <div class="space-y-4">
+        <h2 class="text-base font-semibold pb-2 border-b border-[var(--card-border)]">Log External Test / Mock Score</h2>
+        <form id="ext-form" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Test Name</label>
+            <input name="name" required placeholder="e.g. LeetCode Weekly 412 / TCS NQT Mock" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Score</label>
+              <input name="score" type="number" required min="0" value="3" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Out Of</label>
+              <input name="maxScore" type="number" required min="1" value="4" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Minutes</label>
+              <input name="minutes" type="number" min="1" value="60" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm tabular-nums" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Primary Topic</label>
+            <input name="topic" value="DSA" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Honest Takeaway / Mistake</label>
+            <input name="note" placeholder="e.g. Missed edge case on empty input" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-ext-btn" class="px-3.5 py-2 rounded-lg border border-[var(--border)]">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Log Score</button>
+          </div>
+        </form>
+      </div>
+    `);
+    document.getElementById('cancel-ext-btn').onclick = closeModal;
+    document.getElementById('ext-form').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const score = Number(fd.get('score'));
+      const maxScore = Math.max(1, Number(fd.get('maxScore')));
+      const topic = fd.get('topic').trim() || 'General';
+      state.externalTests.push({
+        id: 'ext-' + Date.now(),
+        name: fd.get('name').trim(),
+        date: todayStr(),
+        score,
+        maxScore,
+        minutes: Number(fd.get('minutes')) || 30,
+        topic,
+        note: fd.get('note').trim()
+      });
+      if (score / maxScore < 0.6) {
+        state.weakTopics[topic] = (state.weakTopics[topic] || 0) + 1;
+      }
+      saveState();
+      closeModal();
+      toast('External score logged!', 'success');
+      render();
+    };
+  }
+
+  // ==================== EVENT BINDING ====================
+  function bindEvents() {
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.activeTab = el.dataset.goto;
+        saveState();
+        render();
+      });
+    });
+
+    // Today events
+    const editBtn = document.getElementById('btn-edit-profile');
+    if (editBtn) editBtn.onclick = showProfileModal;
+
+    const modeBtn = document.getElementById('btn-mode-toggle');
+    if (modeBtn) modeBtn.onclick = () => {
+      state.profile.learningMode = state.profile.learningMode === 'learning' ? 'project' : 'learning';
+      saveState();
+      toast(state.profile.learningMode === 'learning' ? 'Learning Mode: write code yourself first!' : 'Project Mode: AI allowed — verify every line!', 'info');
+      render();
+    };
+
+    document.querySelectorAll('[data-set-hours]').forEach(b => {
+      b.onclick = () => {
+        state.profile.dailyHours = Number(b.dataset.setHours);
+        saveState();
+        toast(`Strategy auto-adapted for ${state.profile.dailyHours}h today.`, 'info');
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-block-check]').forEach(chk => {
+      chk.onchange = () => {
+        const k = todayStr();
+        if (!state.dailyLogs[k]) state.dailyLogs[k] = { blocksDone: {}, minutes: 0 };
+        const id = chk.dataset.blockCheck;
+        const mins = Number(chk.dataset.blockMins) || 0;
+        state.dailyLogs[k].blocksDone[id] = chk.checked;
+        state.dailyLogs[k].minutes = Math.max(0, (state.dailyLogs[k].minutes || 0) + (chk.checked ? mins : -mins));
+        saveState();
+        render();
+      };
+    });
+
+    const tToggle = document.getElementById('timer-toggle-btn');
+    if (tToggle) tToggle.onclick = toggleTimer;
+    const tReset = document.getElementById('timer-reset-btn');
+    if (tReset) tReset.onclick = () => resetTimer();
+    const tLog15 = document.getElementById('timer-log15-btn');
+    if (tLog15) tLog15.onclick = () => { logMinutes(15); toast('Logged +15 minutes!', 'success'); render(); };
+    document.querySelectorAll('[data-timer-preset]').forEach(b => {
+      b.onclick = () => resetTimer(Number(b.dataset.timerPreset));
+    });
+
+    // Roadmap events
+    document.querySelectorAll('[data-set-grad]').forEach(b => {
+      b.onclick = () => {
+        state.profile.gradYear = Number(b.dataset.setGrad);
+        saveState();
+        toast(`Switched to ${state.profile.gradYear} track!`, 'info');
+        render();
+      };
+    });
+    document.querySelectorAll('[data-set-phase]').forEach(b => {
+      b.onclick = () => {
+        state.profile.currentPhase = Number(b.dataset.setPhase);
+        saveState();
+        toast(`Focused on Phase ${state.profile.currentPhase}.`, 'success');
+        render();
+      };
+    });
+    document.querySelectorAll('[data-topic-check]').forEach(chk => {
+      chk.onchange = () => {
+        if (chk.checked) state.completedTopics[chk.dataset.topicCheck] = true;
+        else delete state.completedTopics[chk.dataset.topicCheck];
+        saveState();
+        render();
+      };
+    });
+    document.querySelectorAll('[data-proj-idx]').forEach(chk => {
+      chk.onchange = () => {
+        const pi = Number(chk.dataset.projIdx);
+        const ci = Number(chk.dataset.critIdx);
+        state.projects[pi].checked[ci] = chk.checked;
+        saveState();
+        render();
+      };
+    });
+
+    // Practice events
+    const addProbBtn = document.getElementById('btn-add-problem');
+    if (addProbBtn) addProbBtn.onclick = () => showProblemModal();
+    const dueBtn = document.getElementById('btn-toggle-due');
+    if (dueBtn) dueBtn.onclick = () => { activePracticeFilter.onlyDue = !activePracticeFilter.onlyDue; render(); };
+
+    const pSearch = document.getElementById('practice-search');
+    if (pSearch) pSearch.oninput = () => { activePracticeFilter.q = pSearch.value; render(); const el = document.getElementById('practice-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    const pPat = document.getElementById('practice-pattern');
+    if (pPat) pPat.onchange = () => { activePracticeFilter.pattern = pPat.value; render(); };
+    const pStat = document.getElementById('practice-status');
+    if (pStat) pStat.onchange = () => { activePracticeFilter.status = pStat.value; render(); };
+
+    const intervals = [0, 1, 3, 7, 21];
+    document.querySelectorAll('[data-prob-pass]').forEach(b => {
+      b.onclick = () => {
+        const p = state.problems.find(x => x.id === b.dataset.probPass);
+        if (!p) return;
+        const nextStage = Math.min(5, (p.stage || 0) + 1);
+        p.stage = nextStage;
+        if (nextStage >= 5) {
+          p.status = 'Mastered';
+          p.nextDue = null;
+          toast(`"${p.title}" mastered!`, 'success');
+        } else {
+          p.status = nextStage >= 2 ? 'Understood' : 'Solved w/ Hint';
+          p.nextDue = addDaysStr(intervals[nextStage]);
+          toast(`Scheduled next review in ${intervals[nextStage]} day(s)!`, 'success');
+        }
+        saveState();
+        render();
+      };
+    });
+    document.querySelectorAll('[data-prob-fail]').forEach(b => {
+      b.onclick = () => {
+        const p = state.problems.find(x => x.id === b.dataset.probFail);
+        if (!p) return;
+        p.stage = 1;
+        p.status = 'Attempted';
+        p.nextDue = addDaysStr(1);
+        state.weakTopics[p.pattern] = (state.weakTopics[p.pattern] || 0) + 1;
+        saveState();
+        toast(`Reset "${p.title}" to Day 1 review & flagged ${p.pattern}.`, 'warning');
+        render();
+      };
+    });
+    document.querySelectorAll('[data-prob-edit]').forEach(b => {
+      b.onclick = () => showProblemModal(b.dataset.probEdit);
+    });
+    document.querySelectorAll('[data-hint-next]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.hintNext;
+        const p = state.problems.find(x => x.id === id);
+        if (!p) return;
+        expandedHints[id] = Math.min((p.hints || []).length, (expandedHints[id] || 0) + 1);
+        render();
+      };
+    });
+    document.querySelectorAll('[data-hint-hide]').forEach(b => {
+      b.onclick = () => { expandedHints[b.dataset.hintHide] = 0; render(); };
+    });
+
+    // Quiz events
+    const extBtn = document.getElementById('btn-log-ext-test');
+    if (extBtn) extBtn.onclick = showExternalTestModal;
+
+    document.querySelectorAll('[data-start-quiz]').forEach(b => {
+      b.onclick = () => {
+        const quiz = QUIZZES.find(q => q.id === b.dataset.startQuiz);
+        if (!quiz) return;
+        activeQuiz = { quiz, index: 0, answers: {}, confidence: {}, startTime: Date.now(), finished: false };
+        render();
+      };
+    });
+    const qExit = document.getElementById('btn-quiz-exit');
+    if (qExit) qExit.onclick = () => { activeQuiz = null; render(); };
+    document.querySelectorAll('[data-quiz-pick]').forEach(b => {
+      b.onclick = () => {
+        activeQuiz.answers[activeQuiz.index] = Number(b.dataset.quizPick);
+        render();
+      };
+    });
+    document.querySelectorAll('[data-quiz-conf]').forEach(b => {
+      b.onclick = () => {
+        activeQuiz.confidence[activeQuiz.index] = b.dataset.quizConf;
+        render();
+      };
+    });
+    const qNext = document.getElementById('btn-quiz-next');
+    if (qNext) qNext.onclick = () => {
+      if (activeQuiz.index + 1 < activeQuiz.quiz.questions.length) {
+        activeQuiz.index++;
+        render();
+      } else {
+        scoreActiveQuiz();
+      }
+    };
+
+    // Knowledge events
+    const rSearch = document.getElementById('res-search');
+    if (rSearch) rSearch.oninput = () => { activeResourceFilter.q = rSearch.value; render(); const el = document.getElementById('res-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
+    const rCat = document.getElementById('res-cat');
+    if (rCat) rCat.onchange = () => { activeResourceFilter.cat = rCat.value; render(); };
+    const rPhase = document.getElementById('res-phase');
+    if (rPhase) rPhase.onchange = () => { activeResourceFilter.phase = rPhase.value; render(); };
+    document.querySelectorAll('[data-res-done]').forEach(chk => {
+      chk.onchange = () => {
+        if (chk.checked) state.resourceDone[chk.dataset.resDone] = true;
+        else delete state.resourceDone[chk.dataset.resDone];
+        saveState();
+        render();
+      };
+    });
+
+    // Mentor sync events
+    const notesEl = document.getElementById('mentor-notes');
+    if (notesEl) notesEl.oninput = () => {
+      state.notes = notesEl.value;
+      saveState();
+      const prev = document.getElementById('mentor-md-preview');
+      if (prev) prev.textContent = buildMentorMarkdown();
+    };
+    const copyMd = document.getElementById('btn-copy-md');
+    if (copyMd) copyMd.onclick = () => {
+      navigator.clipboard?.writeText(buildMentorMarkdown())
+        .then(() => toast('Progress log copied! Paste straight into your mentor chat.', 'success'))
+        .catch(() => toast('Select and copy from the box below.', 'warning'));
+    };
+    const dlMd = document.getElementById('btn-download-md');
+    if (dlMd) dlMd.onclick = () => {
+      const blob = new Blob([buildMentorMarkdown()], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cs_fresher_progress_${todayStr()}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    const expJson = document.getElementById('btn-export-json');
+    if (expJson) expJson.onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cs_fresher_forge_backup_${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Backup exported!', 'success');
+    };
+    const impJson = document.getElementById('input-import-json');
+    if (impJson) impJson.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const def = createDefaultState();
+          state = { ...def, ...parsed, profile: { ...def.profile, ...(parsed.profile || {}) }, timer: { ...def.timer, running: false } };
+          saveState();
+          toast('Backup imported successfully!', 'success');
+          render();
+        } catch {
+          toast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+    const resetBtn = document.getElementById('btn-reset-all');
+    const resetBox = document.getElementById('reset-confirm-box');
+    if (resetBtn && resetBox) {
+      resetBtn.onclick = () => resetBox.classList.remove('hidden');
+      document.getElementById('btn-reset-cancel').onclick = () => resetBox.classList.add('hidden');
+      document.getElementById('btn-reset-confirm').onclick = () => {
+        state = createDefaultState();
+        saveState();
+        toast('All progress reset.', 'info');
+        render();
+      };
+    }
+  }
+
+  function scoreActiveQuiz() {
+    const qz = activeQuiz.quiz;
+    const timeSec = Math.max(1, Math.round((Date.now() - activeQuiz.startTime) / 1000));
+    let correct = 0, weightedSum = 0, maxWeighted = 0, overconfident = 0, lucky = 0;
+
+    qz.questions.forEach((q, idx) => {
+      const pick = activeQuiz.answers[idx];
+      const conf = activeQuiz.confidence[idx] || 'sure';
+      const ok = pick === q.answer;
+      const w = conf === 'solid' ? 1.25 : conf === 'sure' ? 1.0 : 0.7;
+      maxWeighted += w;
+      if (ok) {
+        correct++;
+        weightedSum += conf === 'guess' ? 0.55 : w;
+        if (conf === 'guess') lucky++;
+        // Gently clear weak topic flag on solid correct answers
+        if (conf === 'solid' && state.weakTopics[q.topic] > 0) {
+          state.weakTopics[q.topic] = Math.max(0, state.weakTopics[q.topic] - 1);
+        }
+      } else {
+        if (conf === 'solid') {
+          overconfident++;
+          weightedSum -= 0.25;
+          state.weakTopics[q.topic] = (state.weakTopics[q.topic] || 0) + 2;
+        } else {
+          state.weakTopics[q.topic] = (state.weakTopics[q.topic] || 0) + 1;
+        }
+      }
+    });
+
+    const scorePct = Math.round((correct / qz.questions.length) * 100);
+    const weightedPct = Math.max(0, Math.min(100, Math.round((weightedSum / maxWeighted) * 100)));
+    const result = {
+      id: 'qh-' + Date.now(),
+      quizId: qz.id,
+      title: qz.title,
+      date: todayStr(),
+      scorePct,
+      weightedPct,
+      timeSec,
+      targetSec: qz.targetSec,
+      overconfident,
+      lucky
+    };
+
+    state.quizHistory.push(result);
+    logMinutes(Math.max(5, Math.round(timeSec / 60)));
+    saveState();
+
+    activeQuiz.finished = true;
+    activeQuiz.result = result;
+    toast(`Scored ${weightedPct}% (raw ${scorePct}%). Strategy updated!`, overconfident > 0 ? 'warning' : 'success');
+    render();
+  }
+
+  // ==================== MAIN RENDER ====================
+  function render() {
+    updateChrome();
+    const container = document.getElementById('view-container');
+    switch (state.activeTab) {
+      case 'roadmap': container.innerHTML = renderRoadmap(); break;
+      case 'practice': container.innerHTML = renderPractice(); break;
+      case 'tests': container.innerHTML = renderTests(); break;
+      case 'knowledge': container.innerHTML = renderKnowledge(); break;
+      case 'mentor': container.innerHTML = renderMentor(); break;
+      default: container.innerHTML = renderToday(); break;
+    }
+    bindEvents();
+    requestAnimationFrame(() => {
+      drawRhythmChart();
+      drawScoreTrendChart();
+    });
+  }
+
+  // Persistent Sidebar & Mobile Hour Sliders
+  document.getElementById('sidebar-hours-slider').addEventListener('input', (e) => {
+    state.profile.dailyHours = Number(e.target.value);
+    saveState();
+    render();
+  });
+  document.getElementById('mobile-hours-slider').addEventListener('input', (e) => {
+    state.profile.dailyHours = Number(e.target.value);
+    saveState();
+    render();
+  });
+  document.getElementById('mobile-hours-btn').addEventListener('click', () => {
+    document.getElementById('mobile-hours-drawer').classList.toggle('hidden');
+  });
+
+  window.addEventListener('resize', () => {
+    drawScoreTrendChart();
+  });
+
+
+  // Standalone light/dark theme toggle
+  function applyThemeLabel() {
+    const isLight = document.documentElement.classList.contains('light');
+    const b = document.getElementById('theme-toggle-btn');
+    if (b) b.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+  }
+  function toggleTheme() {
+    document.documentElement.classList.toggle('light');
+    const isLight = document.documentElement.classList.contains('light');
+    try { localStorage.setItem('cs_forge_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+    applyThemeLabel();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  const desktopThemeBtn = document.getElementById('theme-toggle-btn');
+  if (desktopThemeBtn) desktopThemeBtn.addEventListener('click', toggleTheme);
+  const mobileThemeBtn = document.getElementById('mobile-theme-btn');
+  if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', toggleTheme);
+  applyThemeLabel();
+
+  // Boot
+  render();
+})();
+</script>
+</body>
+</html>
